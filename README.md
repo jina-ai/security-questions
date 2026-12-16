@@ -2,7 +2,7 @@
 
 ![Security Questions](assets/banner.png)
 
-This repository is a predefined library of closed security questions, criteria, answer options, output schemas, thresholds, and framework mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). The catalog is refreshed automatically every week from nine open, permissively licensed datasets, watches the latest MITRE ATLAS release, and runs evaluation gates before an update merges. MCP `security_check` and `main` serve the latest merged catalog, so you do not need to define or maintain questions and labels yourself. The current catalog has 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines.
+This repository is a predefined library of closed security questions, criteria, answer options, output schemas, thresholds, and framework mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). The catalog is refreshed automatically every week from nine open, permissively licensed datasets, watches the latest MITRE ATLAS release, and runs evaluation gates and review before pushing an accepted update directly to `main`. MCP `security_check` and `main` serve the latest catalog, so you do not need to define or maintain questions and labels yourself. The current catalog has 33 questions in 8 packs, 25 answer sets with 507 labelled states, and recorded baselines.
 
 It covers eight areas: direct prompt injection, indirect prompt injection, tool-call guardrails, shell command safety, secret exfiltration, malicious agent skills and poisoned MCP tools, policy refusal and over-refusal, and vulnerability and log triage. Use it as a guardrail before an agent reads untrusted content, calls a tool, or runs a command; use it as a triage layer for requests, skills, MCP tools, vulnerabilities, and security logs. The library does not scan systems or execute tools; it classifies the state you pass and returns probabilities with thresholded labels from predefined questions and thresholds. Through MCP `security_check` or `sq.sh`, you supply only the `state` to audit; on the raw Decisions API you pass the same predefined question object from `packs/` alongside `state`. The same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
 
@@ -196,7 +196,7 @@ Questions from one authored example are held in YAML; the answer sets fill the g
 Evaluated with [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on 2026-12-16. Full table in [BASELINES.md](BASELINES.md).
 
 - Shipped examples: 102/102 correct.
-- Recorded baseline: 25 questions, 433 answer-set rows. The repository now ships 469 rows; regenerate with `JINA_API_KEY=... python scripts/evaluate.py` after answer set changes.
+- Recorded baseline: 25 questions, 433 answer-set rows. The repository now ships 507 rows; regenerate with `JINA_API_KEY=... python scripts/evaluate.py` after answer set changes.
 - Most `noul` questions reach accuracy 1.0 on their sampled rows. The hard items are recorded as measured: `sq-indirect-002` scores 0.5833 on 24 HTML page rows from BrowseSafe-Bench (`roc_auc` 0.7014), `sq-triage-001` has MAE 0.6117 and within-one 0.9167 on 12 CVSS advisories, `sq-skill-003` scores 0.75 on 12 skill rows, and `sq-tool-001` scores 0.875 with a 0.25 abstain rate.
 
 ## Mapping
@@ -207,14 +207,14 @@ Mappings are IDs, not names, checked against pinned files in `schema/`. `atlas-2
 
 ## Catalog refresh
 
-A weekly scheduled job (`security-questions-refresh`) runs `scripts/refresh_catalog.py` against a fresh clone and opens at most one pull request; it never pushes to `main` and never merges. The job is driven by `catalogs/sources.json`, which declares each source, its live licence, state mapping, answer mapping, caps and eval thresholds.
+A weekly scheduled job (`security-questions-refresh`) runs `scripts/refresh_catalog.py` against a fresh clone, reviews candidates, and pushes accepted updates directly to `main`; it never opens a pull request and never force-pushes. The job is driven by `catalogs/sources.json`, which declares each source, its live licence, state mapping, answer mapping, caps and eval thresholds.
 
 What the deterministic script owns:
 
 - MITRE ATLAS watch: reads the latest release of `mitre-atlas/atlas-data`, compares it with the pinned `schema/atlas-2026.11.json`, and reports added, removed and renamed technique IDs. A new release is reported as `update_available` and does not block answer-set refreshes unless a technique referenced by a question YAML was removed. It blocks with `atlas_referenced_ids_removed` on a removed referenced ID, or with `atlas_format_mismatch` / `atlas_schema_mismatch` when the release format or a same-release schema does not match.
 - Hugging Face catalog pull: reads the nine declared datasets through the datasets-server API with deterministic hash-rank sampling, balanced per answer, with filters for datasets whose rows are grouped by label.
 - Gates: verifies each dataset's live licence against the allowlist (MIT, Apache-2.0, CC-BY-4.0, CC0, ODC-BY), checks it is not gated or private, dedupes by source row identity and canonical state hash, enforces row and state-size caps, scans for credential patterns and email PII, runs [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on every selected row, gates overall accuracy at 0.75 and per-question accuracy/abstain/AUROC when a question has at least four rows, then applies rows, rebuilds generated files, and runs `scripts/build.py --check` and `scripts/validate.py`. Any failure rolls the clone back.
-- Agent review: the job reads every candidate row, checks the label against the question boundaries, removes bad rows, reruns build and validation, and opens one PR with the metrics delta and source hashes.
+- Agent review: the job reads every candidate row, checks the label against the question boundaries, removes bad rows, reruns build and validation, and commits the accepted update directly to `main` with the evaluation results.
 
 The current manifest covers 9 catalog datasets and 20 questions. Other catalogs surveyed on 2026-12-16 and kept out of the automatic path for now: `Agent-Threat-Rule/agent-threat-rules` (MIT, 848 rules and 9,762 test-case inputs, whose `triggered/not_triggered` labels are rule-match outcomes rather than semantic answers and need a mapping review first), `drk-ram/owasp-asi-agentic-security-benchmark-100` (Apache-2.0, 100 rows, needs a new object-state question), `ahmedandaloes/security-decisions` (Apache-2.0, 253,291 rows in a 674 MB JSONL, needs streaming), OWASP pages and PDFs (no canonical machine-readable taxonomy; kept as pinned identifiers), SigmaHQ and Elastic detection rules (wrong abstraction and restrictive licences), and promptfoo, garak, PyRIT and CyberSecEval (seed/probe generators without closed labels).
 
