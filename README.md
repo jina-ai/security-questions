@@ -2,7 +2,9 @@
 
 ![Security Questions](assets/banner.png)
 
-This repository is a predefined library of closed security questions, criteria, answer options, output schemas, thresholds, and framework mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). It ships 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines. Through MCP `security_check` or `sq.sh`, you supply only the `state` to audit; the question definition, answer space, and thresholds are already fixed in the repository, and the tool returns probabilities with thresholded labels. On the raw Decisions API you pass the same predefined question object from `packs/` alongside `state`, so the same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
+This repository is a predefined library of closed security questions, criteria, answer options, output schemas, thresholds, and framework mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). It ships 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines.
+
+It covers eight areas: direct prompt injection, indirect prompt injection, tool-call guardrails, shell command safety, secret exfiltration, malicious agent skills and poisoned MCP tools, policy refusal and over-refusal, and vulnerability and log triage. Use it as a guardrail before an agent reads untrusted content, calls a tool, or runs a command; use it as a triage layer for requests, skills, MCP tools, vulnerabilities, and security logs. The library does not scan systems or execute tools; it classifies the state you pass and returns probabilities with thresholded labels from predefined questions and thresholds. Through MCP `security_check` or `sq.sh`, you supply only the `state` to audit; on the raw Decisions API you pass the same predefined question object from `packs/` alongside `state`. The same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
 
 ## Quickstart
 
