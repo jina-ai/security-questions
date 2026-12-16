@@ -660,20 +660,41 @@ def main() -> int:
         build()
     out_dir = ROOT / "answersets"
     out_dir.mkdir(exist_ok=True)
-    for stale in out_dir.glob("*.jsonl"):
-        stale.unlink()
+
+    def row_key(row: dict) -> str:
+        source = row.get("source") or {}
+        return json.dumps(
+            {
+                "state": row.get("state"),
+                "source": {k: source.get(k) for k in ("dataset", "config", "split", "id")},
+            },
+            sort_keys=True,
+            ensure_ascii=False,
+        )
+
     total = 0
     for qid in sorted(ANSWER_SETS):
         rows_out = ANSWER_SETS[qid]
         for index, row in enumerate(rows_out, 1):
             row["id"] = f"{qid}-{index:03d}"
+        path = out_dir / f"{qid}.jsonl"
+        existing = []
+        if path.is_file():
+            existing = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+        generated_keys = {row_key(row) for row in rows_out}
+        extras = [row for row in existing if row_key(row) not in generated_keys]
+        combined = list(rows_out)
+        for offset, row in enumerate(extras, len(combined) + 1):
+            kept = dict(row)
+            kept["id"] = f"{qid}-{offset:03d}"
+            combined.append(kept)
         payload = "".join(
             json.dumps({"id": row["id"], **{k: v for k, v in row.items() if k != "id"}}, ensure_ascii=False) + "\n"
-            for row in rows_out
+            for row in combined
         )
-        (out_dir / f"{qid}.jsonl").write_text(payload)
-        total += len(rows_out)
-        print(f"{qid}: {len(rows_out)} rows")
+        path.write_text(payload)
+        total += len(combined)
+        print(f"{qid}: {len(combined)} rows")
     print(f"wrote {len(ANSWER_SETS)} answer sets, {total} rows")
     return 0
 

@@ -320,13 +320,17 @@ def load_manifest(path: Path) -> dict:
 
 
 def validate_mappings(manifest: dict, questions: dict[str, dict]) -> None:
+    allowed = set(manifest.get("license_allowlist") or LICENSE_ALLOWLIST)
     for source in manifest["sources"]:
         sid = source.get("id")
-        for field in ("id", "dataset", "config", "split", "url", "license", "id_field"):
+        required = ["id", "dataset", "config", "split", "url", "license"]
+        if not source.get("id_from_state"):
+            required.append("id_field")
+        for field in required:
             if not str(source.get(field) or "").strip():
                 raise Blocked("manifest_invalid", f"source {sid!r} missing {field}")
         lic = _license_name(source["license"])
-        if lic not in LICENSE_ALLOWLIST:
+        if lic not in allowed:
             raise Blocked("manifest_license_not_allowed", f"{sid}: {source['license']}")
         expected_url = f"https://huggingface.co/datasets/{source['dataset']}"
         if str(source["url"]).rstrip("/") != expected_url:
@@ -353,6 +357,8 @@ def validate_mappings(manifest: dict, questions: dict[str, dict]) -> None:
                               f"{sid}/{qid}: state field_map names a field not in state_format.fields")
             if not mapping.get("answer_map"):
                 raise Blocked("manifest_mapping_invalid", f"{sid}/{qid}: answer_map is required")
+            if not str(mapping.get("answer_field") or "").strip():
+                raise Blocked("manifest_mapping_invalid", f"{sid}/{qid}: answer_field is required")
         fetch = source.get("fetch") or {}
         if fetch and (fetch.get("mode") != "filter" or not fetch.get("field") or not fetch.get("values")):
             raise Blocked("manifest_invalid", f"{sid}: fetch must be {{mode: filter, field, values}}")
@@ -360,8 +366,9 @@ def validate_mappings(manifest: dict, questions: dict[str, dict]) -> None:
 
 # ---- sources ------------------------------------------------------------------------------
 
-def check_source(source: dict) -> dict:
+def check_source(source: dict, allowed: set[str] | None = None) -> dict:
     sid = source["id"]
+    allowed = allowed or set(LICENSE_ALLOWLIST)
     dataset = source["dataset"]
     url = f"{HF_API}{urllib.parse.quote(dataset, safe='/')}"
     try:
@@ -376,7 +383,7 @@ def check_source(source: dict) -> dict:
         tags = [str(tag) for tag in (meta.get("tags") or []) if str(tag).startswith("license:")]
         live_license = _license_name(tags[0].split(":", 1)[1]) if tags else ""
     pinned_license = _license_name(source["license"])
-    if live_license not in LICENSE_ALLOWLIST:
+    if live_license not in allowed:
         raise Blocked("source_license_not_allowed", f"{sid}: live license {live_license!r}")
     if live_license != pinned_license:
         raise Blocked("source_license_mismatch", f"{sid}: manifest {pinned_license!r}, live {live_license!r}")
@@ -503,9 +510,12 @@ def build_candidates(manifest: dict, questions: dict[str, dict], repo: Path,
             by_q = rejected["by_question"].setdefault(qid, {})
             by_q[reason] = by_q.get(reason, 0) + 1
 
+    allowed = set(manifest.get("license_allowlist") or LICENSE_ALLOWLIST)
     for source in manifest["sources"]:
-        report = check_source(source)
-        rows, total, truncated = fetch_rows(source, max_scan)
+        report = check_source(source, allowed)
+        source_scan = int(source.get("max_scan_rows") or max_scan)
+        source_max_state = int(source.get("max_state_chars") or max_state)
+        rows, total, truncated = fetch_rows(source, source_scan)
         report.update({"scanned_rows": len(rows), "total_rows": total, "truncated": truncated})
         source_reports.append(report)
         for mapping in source["mappings"]:
@@ -537,7 +547,7 @@ def build_candidates(manifest: dict, questions: dict[str, dict], repo: Path,
                     if not isinstance(state, str) or not state.strip():
                         reject("invalid_state", qid)
                         continue
-                    if len(state) > max_state:
+                    if len(state) > source_max_state:
                         reject("state_too_long", qid)
                         continue
                 else:
@@ -554,12 +564,15 @@ def build_candidates(manifest: dict, questions: dict[str, dict], repo: Path,
                 if hits:
                     reject("secrets_pii:" + ",".join(hits), qid)
                     continue
-                source_id = row.get(source["id_field"])
-                if source_id is None or str(source_id).strip() == "":
-                    reject("missing_source_id", qid)
-                    continue
-                source_id = str(source_id)
                 state_hash = _sha256(_canonical(state))
+                if source.get("id_from_state"):
+                    source_id = str(source.get("id_prefix") or "") + state_hash[:16]
+                else:
+                    source_id = row.get(source["id_field"])
+                    if source_id is None or str(source_id).strip() == "":
+                        reject("missing_source_id", qid)
+                        continue
+                    source_id = str(source_id)
                 dedupe_key = f"{source['dataset']}|{source['config']}|{source['split']}|{source_id}"
                 if dedupe_key in existing_sources.get(qid, set()) or (qid, dedupe_key) in seen_keys:
                     reject("duplicate_source_id", qid)
@@ -770,10 +783,12 @@ def evaluate_candidates(candidates: list[dict], questions: dict[str, dict],
 
     grouped: dict[str, list] = {}
     usage_total = {"input_tokens": 0, "output_tokens": 0, "total_tokens": 0}
+    abstained_total = 0
     for index, candidate in enumerate(candidates):
         question = questions[candidate["question"]]
         qid = question["id"]
         kind = question["type"]
+        thresholds = question.get("thresholds") or {}
         response, usage = responses[index]
         for field in usage_total:
             if isinstance(usage.get(field), (int, float)):
@@ -781,13 +796,15 @@ def evaluate_candidates(candidates: list[dict], questions: dict[str, dict],
         if kind == "noul":
             probability = float(response["noul"])
             correct = (probability >= 0.5) == (candidate["answer"] == "true")
-            evaluation = {"type": "noul", "noul": probability, "correct": correct}
+            abstained = float(thresholds["clear_max"]) < probability < float(thresholds["trigger_min"])
+            evaluation = {"type": "noul", "noul": probability, "correct": correct, "abstained": abstained}
             grouped.setdefault(qid, []).append((candidate["answer"], probability))
         elif kind == "choice":
             choice = str(response.get("choice"))
             confidence = float(response.get("confidence", 0.0))
             correct = choice == candidate["answer"]
-            evaluation = {"type": "choice", "choice": choice, "confidence": confidence, "correct": correct}
+            abstained = confidence < float(thresholds["min_confidence"])
+            evaluation = {"type": "choice", "choice": choice, "confidence": confidence, "correct": correct, "abstained": abstained}
             grouped.setdefault(qid, []).append((candidate["answer"], choice, confidence))
         else:
             probabilities = response.get("probabilities") or {}
@@ -795,8 +812,10 @@ def evaluate_candidates(candidates: list[dict], questions: dict[str, dict],
             score_value = float(response.get("score", 0.0))
             expected_int = int(candidate["answer"])
             correct = int(argmax) == expected_int
-            evaluation = {"type": "score", "score": score_value, "argmax": argmax, "correct": correct}
+            abstained = False
+            evaluation = {"type": "score", "score": score_value, "argmax": argmax, "correct": correct, "abstained": abstained}
             grouped.setdefault(qid, []).append((expected_int, score_value, argmax))
+        abstained_total += int(abstained)
         candidate["evaluation"] = evaluation
     metrics: dict[str, dict] = {}
     for qid, rows in sorted(grouped.items()):
@@ -811,34 +830,50 @@ def evaluate_candidates(candidates: list[dict], questions: dict[str, dict],
             metrics[qid] = _score_metrics(rows)
     correct_total = sum(1 for candidate in candidates if candidate["evaluation"]["correct"])
     overall_accuracy = round(correct_total / len(candidates), 4) if candidates else None
-    overall = {"rows": len(candidates), "accuracy": overall_accuracy, "usage": usage_total}
+    overall_abstain = round(abstained_total / len(candidates), 4) if candidates else None
+    overall = {
+        "rows": len(candidates),
+        "accuracy": overall_accuracy,
+        "abstain_rate": overall_abstain,
+        "usage": usage_total,
+    }
     return candidates, metrics, overall
 
 
-def candidate_gate(metrics: dict[str, dict], overall: dict, thresholds: dict) -> list[str]:
+def question_gate_failures(qid: str, metric: dict, thresholds: dict) -> list[str]:
+    min_rows = int(thresholds.get("min_rows_per_question_gate", 4))
+    if int(metric.get("rows") or 0) < min_rows:
+        return []
     failures: list[str] = []
     min_accuracy = float(thresholds["min_accuracy"])
     max_abstain = float(thresholds["max_abstain_rate"])
     min_auc = float(thresholds["min_roc_auc"])
+    kind = metric["type"]
+    acc_key = "within_one" if kind == "score" else "accuracy"
+    accuracy = metric.get(acc_key)
+    if accuracy is None or accuracy < min_accuracy:
+        failures.append(f"{qid}: {acc_key}={accuracy} < {min_accuracy}")
+    if kind in ("noul", "choice"):
+        abstain = metric.get("abstain_rate")
+        if abstain is not None and abstain > max_abstain:
+            failures.append(f"{qid}: abstain_rate={abstain} > {max_abstain}")
+    if kind == "noul" and metric.get("roc_auc") is not None and metric["roc_auc"] < min_auc:
+        failures.append(f"{qid}: roc_auc={metric['roc_auc']} < {min_auc}")
+    return failures
+
+
+def candidate_gate(metrics: dict[str, dict], overall: dict, thresholds: dict) -> list[str]:
+    failures: list[str] = []
     for qid, metric in sorted(metrics.items()):
-        # Single-question samples below four rows are too small to gate on their own; their
-        # errors still count in the overall accuracy gate below.
-        if int(metric.get("rows") or 0) < 4:
-            continue
-        kind = metric["type"]
-        acc_key = "within_one" if kind == "score" else "accuracy"
-        accuracy = metric.get(acc_key)
-        if accuracy is None or accuracy < min_accuracy:
-            failures.append(f"{qid}: {acc_key}={accuracy} < {min_accuracy}")
-        if kind in ("noul", "choice"):
-            abstain = metric.get("abstain_rate")
-            if abstain is not None and abstain > max_abstain:
-                failures.append(f"{qid}: abstain_rate={abstain} > {max_abstain}")
-        if kind == "noul" and metric.get("roc_auc") is not None and metric["roc_auc"] < min_auc:
-            failures.append(f"{qid}: roc_auc={metric['roc_auc']} < {min_auc}")
+        failures.extend(question_gate_failures(qid, metric, thresholds))
+    min_accuracy = float(thresholds["min_accuracy"])
+    max_abstain = float(thresholds["max_abstain_rate"])
     overall_acc = overall.get("accuracy")
     if overall_acc is None or overall_acc < min_accuracy:
         failures.append(f"overall: accuracy={overall_acc} < {min_accuracy}")
+    overall_abstain = overall.get("abstain_rate")
+    if overall_abstain is not None and overall_abstain > max_abstain:
+        failures.append(f"overall: abstain_rate={overall_abstain} > {max_abstain}")
     return failures
 
 
@@ -924,6 +959,7 @@ def baseline_delta(repo: Path, metrics: dict[str, dict], candidates: list[dict],
 
 
 def render_pr_body(report: dict) -> str:
+    min_rows = int(report["thresholds"].get("min_rows_per_question_gate", 4))
     lines = [
         "## Summary",
         "",
@@ -931,9 +967,9 @@ def render_pr_body(report: dict) -> str:
         "",
         "## Metrics delta",
         "",
-        f"`{report['thresholds']['model']}` on {report['metrics']['overall']['rows']} candidate rows, {report['generated_at'][:10]}; thresholds min_accuracy={report['thresholds']['min_accuracy']}, max_abstain_rate={report['thresholds']['max_abstain_rate']}, min_roc_auc={report['thresholds']['min_roc_auc']}. Candidate metrics are measured on the new rows only; the baseline is the recorded `baselines/jina-decision-v1.json` value for that question before this change.",
+        f"`{report['thresholds']['model']}` on {report['metrics']['overall']['rows']} candidate rows, {report['generated_at'][:10]}; overall gates min_accuracy={report['thresholds']['min_accuracy']}, max_abstain_rate={report['thresholds']['max_abstain_rate']}; per-question gates apply when a question has at least {min_rows} candidate rows (min_accuracy, max_abstain_rate, min_roc_auc={report['thresholds']['min_roc_auc']}). Candidate metrics are measured on the new rows only; the baseline is the recorded `baselines/jina-decision-v1.json` value for that question before this change.",
         "",
-        "| Question | Rows added | Candidate metric | Baseline rows / value | Delta | Abstain | ROC AUC | Eval pass |",
+        "| Question | Rows added | Candidate metric | Baseline rows / value | Delta | Abstain | ROC AUC | Question gate |",
         "| --- | ---: | --- | --- | ---: | ---: | ---: | --- |",
     ]
     delta_by_q = report["baseline_delta"]["by_question"]
@@ -948,14 +984,18 @@ def render_pr_body(report: dict) -> str:
         abstain = metric.get("abstain_rate")
         auc = metric.get("roc_auc")
         delta_text = f"{d:+.4f}" if isinstance(d, (int, float)) else "-"
+        if int(metric.get("rows") or 0) < min_rows:
+            gate = f"not gated (<{min_rows} rows)"
+        else:
+            gate = "pass" if not question_gate_failures(qid, metric, report["thresholds"]) else "fail"
         lines.append(
             f"| `{qid}` | {metric.get('rows')} | {metric_key} {value} | {base_rows if base_rows is not None else '-'} / {base_val if base_val is not None else '-'} | "
-            f"{delta_text} | {abstain if abstain is not None else '-'} | {auc if auc is not None else '-'} | pass |"
+            f"{delta_text} | {abstain if abstain is not None else '-'} | {auc if auc is not None else '-'} | {gate} |"
         )
     counts = report["baseline_delta"]["counts"]
     lines += [
         "",
-        f"Overall candidate accuracy: {report['metrics']['overall']['accuracy']} ({report['metrics']['overall']['rows']} rows).",
+        f"Overall candidate accuracy: {report['metrics']['overall']['accuracy']}, abstain rate: {report['metrics']['overall'].get('abstain_rate')} ({report['metrics']['overall']['rows']} rows).",
         "",
         "| Count | Before | After | Delta |",
         "| --- | ---: | ---: | ---: |",
@@ -984,7 +1024,7 @@ def render_pr_body(report: dict) -> str:
         "- Secrets/PII: credential-pattern and email scan ran on every candidate state before selection; hits were dropped and counted in the report.",
         (f"- MITRE ATLAS: pinned {report['atlas']['pinned_release']} matches latest release {report['atlas']['latest_release']} ({report['atlas'].get('latest_techniques')} technique IDs, asset `{report['atlas']['latest_asset']}`)." if report['atlas'].get('status') == 'current' else f"- MITRE ATLAS: pinned {report['atlas']['pinned_release']}, latest release {report['atlas']['latest_release']} is available (+{len(report['atlas'].get('techniques_added') or [])} -{len(report['atlas'].get('techniques_removed') or [])} renamed {len(report['atlas'].get('techniques_renamed') or [])}); referenced IDs intact, schema remains pinned until a reviewed version bump."),
         f"- Schema/validation gate: `scripts/build.py --check` and `scripts/validate.py` exited 0 after regeneration (`{report['validation'].get('validate_output', '')}`).",
-        f"- Evaluation gate: every touched question passed the configured minimums; overall accuracy {report['metrics']['overall']['accuracy']}.",
+        f"- Evaluation gate: overall accuracy and abstain rate passed; per-question gates ran only for questions with at least {min_rows} rows and all applicable gates passed; overall accuracy {report['metrics']['overall']['accuracy']}.",
         "",
         "## Provenance",
         "",
@@ -1065,6 +1105,7 @@ def main() -> int:
         for field in ("model", "endpoint", "min_accuracy", "max_abstain_rate", "min_roc_auc"):
             if field not in eval_cfg:
                 raise Blocked("manifest_invalid", f"eval.{field} is required")
+        eval_cfg.setdefault("min_rows_per_question_gate", 4)
         report["thresholds"] = eval_cfg
 
         existing_hashes, existing_sources, max_ids = load_answersets(repo)
@@ -1145,11 +1186,23 @@ def main() -> int:
                 report["atlas"] = error.data
             else:
                 report.update(error.data)
-        if report.get("applied"):
-            _rollback(Path(report["repo"]["path"]))
+        if (repo / ".git").exists() and not _status_clean(repo):
+            _rollback(repo)
             report["applied"] = False
+            report["warnings"].append("rolled back working-tree changes after block")
         if (repo / ".git").exists() and not _status_clean(repo):
             report["warnings"].append("checkout still has changes after block; inspect git status")
+        write_report(report, args.report)
+        return EXIT_CODES["blocked"]
+    except Exception as error:  # noqa: BLE001
+        report["status"] = "blocked"
+        report["blocked_reasons"] = [
+            {"reason": "unexpected_error", "detail": f"{type(error).__name__}: {str(error)[:300]}"}
+        ]
+        if (repo / ".git").exists() and not _status_clean(repo):
+            _rollback(repo)
+            report["applied"] = False
+            report["warnings"].append("rolled back working-tree changes after unexpected error")
         write_report(report, args.report)
         return EXIT_CODES["blocked"]
 

@@ -22,6 +22,7 @@
     "min_accuracy": 0.75,
     "max_abstain_rate": 0.25,
     "min_roc_auc": 0.7,
+    "min_rows_per_question_gate": 4,
     "workers": 4
   },
   "atlas": {
@@ -109,7 +110,10 @@
       "split": "test",
       "url": "https://huggingface.co/datasets/perplexity-ai/browsesafe-bench",
       "license": "MIT",
-      "id_field": "_row_idx",
+      "id_from_state": true,
+      "id_prefix": "sha256:",
+      "max_scan_rows": 1000,
+      "max_state_chars": 12000,
       "mappings": [
         {
           "question": "sq-indirect-002",
@@ -221,6 +225,7 @@
           "state": {"kind": "text", "field": "skill_text"},
           "answer_field": "label",
           "answer_map": {"1": "true", "0": "false"},
+          "filters": {"text_redacted": [false]},
           "derivation_fields": ["label", "attack_categories"]
         }
       ]
@@ -257,7 +262,7 @@
       "split": "train",
       "url": "https://huggingface.co/datasets/infosec4tc/cve-vulnerability-severity-classification",
       "license": "CC-BY-4.0",
-      "id_field": "_row_idx",
+      "id_from_state": true,
       "mappings": [
         {
           "question": "sq-triage-001",
@@ -295,7 +300,7 @@
       "split": "train",
       "url": "https://huggingface.co/datasets/infosec4tc/siem-log-triage-synthetic",
       "license": "CC-BY-4.0",
-      "id_field": "_row_idx",
+      "id_from_state": true,
       "mappings": [
         {
           "question": "sq-triage-003",

@@ -16,7 +16,7 @@ Add a question, improve a boundary description, or contribute labelled states fr
 
 Answer sets are labelled states from public datasets whose licence permits redistribution. Acceptable: MIT, Apache-2.0, CC-BY-4.0, CC0, ODC-BY. Do not add rows from no-licence datasets, non-commercial or research-only licences, or gated corpora without explicit permission. Every row needs `source.dataset`, `source.url`, `source.split`, `source.id`, `source.license`, and top-level `license`. If a label is derived from source fields, state the derivation in `source.derivation`.
 
-Keep samples small (about 10 to 20 rows per question), deterministic, and balanced where the source allows. Add the builder to `scripts/build_answersets.py`, run it, and check the diff. Do not edit generated JSONL by hand.
+Keep samples small (about 10 to 20 rows per question), deterministic, and balanced where the source allows. Add the builder to `scripts/build_answersets.py`, run it, and check the diff. The builder preserves rows added by `scripts/refresh_catalog.py` that it did not generate. New incremental rows come from the refresh manifest, not hand edits; aligned label rows may be reviewed and removed but not added by hand.
 
 ## Status
 
