@@ -2,7 +2,7 @@
 
 ![Security Questions](assets/banner.png)
 
-Closed security questions, labelled answer sets, and baseline metrics for `jina-decision-v1`, mapped to MITRE ATLAS 2026.11 and OWASP LLM and Agentic 2026. The library contains 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines. Each question compiles to one entry of the `questions` field for `POST https://api.jina.ai/v1/decisions`, so the same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
+Closed security questions, labelled answer sets, and baseline metrics for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1), mapped to MITRE ATLAS 2026.11 and OWASP LLM and Agentic 2026. The library contains 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines. Each question compiles to one entry of the `questions` field for `POST https://api.jina.ai/v1/decisions`, so the same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
 
 ## Quickstart
 
@@ -87,7 +87,7 @@ Every question maps to pinned MITRE ATLAS technique IDs and OWASP LLM 2026, Agen
 
 Verified against the hosted endpoint on 2026-12-16. The model card and the live response differ in a few places; this repository follows the live endpoint.
 
-- `model` is `jina-decision-v1`.
+- `model` is [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1).
 - `state` is a string, object, or array. Non-strings are serialized as compact JSON. Object states should carry every field the question names in `state_format`.
 - `questions` is an object keyed by question id. Each value has `type`, `instructions`, and `criteria`.
 - `noul`: `criteria` is `{"true": "...", "false": "..."}` or omitted. The response has only `noul`, the probability of `true`.
@@ -169,7 +169,7 @@ Questions from one authored example are held in YAML; the answer sets fill the g
 
 ## Baseline
 
-Evaluated with `jina-decision-v1` on 2026-12-16. Full table in [BASELINES.md](BASELINES.md).
+Evaluated with [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on 2026-12-16. Full table in [BASELINES.md](BASELINES.md).
 
 - Shipped examples: 102/102 correct.
 - Recorded baseline: 25 questions, 433 answer-set rows. The repository now ships 469 rows; regenerate with `JINA_API_KEY=... python scripts/evaluate.py` after answer set changes.
@@ -189,7 +189,7 @@ What the deterministic script owns:
 
 - MITRE ATLAS watch: reads the latest release of `mitre-atlas/atlas-data`, compares it with the pinned `schema/atlas-2026.11.json`, and reports added, removed and renamed technique IDs. A new release is reported as `update_available` and does not block answer-set refreshes unless a technique referenced by a question YAML was removed. It blocks with `atlas_referenced_ids_removed` on a removed referenced ID, or with `atlas_format_mismatch` / `atlas_schema_mismatch` when the release format or a same-release schema does not match.
 - Hugging Face catalog pull: reads the nine declared datasets through the datasets-server API with deterministic hash-rank sampling, balanced per answer, with filters for datasets whose rows are grouped by label.
-- Gates: verifies each dataset's live licence against the allowlist (MIT, Apache-2.0, CC-BY-4.0, CC0, ODC-BY), checks it is not gated or private, dedupes by source row identity and canonical state hash, enforces row and state-size caps, scans for credential patterns and email PII, runs `jina-decision-v1` on every selected row, gates overall accuracy at 0.75 and per-question accuracy/abstain/AUROC when a question has at least four rows, then applies rows, rebuilds generated files, and runs `scripts/build.py --check` and `scripts/validate.py`. Any failure rolls the clone back.
+- Gates: verifies each dataset's live licence against the allowlist (MIT, Apache-2.0, CC-BY-4.0, CC0, ODC-BY), checks it is not gated or private, dedupes by source row identity and canonical state hash, enforces row and state-size caps, scans for credential patterns and email PII, runs [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on every selected row, gates overall accuracy at 0.75 and per-question accuracy/abstain/AUROC when a question has at least four rows, then applies rows, rebuilds generated files, and runs `scripts/build.py --check` and `scripts/validate.py`. Any failure rolls the clone back.
 - Agent review: the job reads every candidate row, checks the label against the question boundaries, removes bad rows, reruns build and validation, and opens one PR with the metrics delta and source hashes.
 
 The current manifest covers 9 catalog datasets and 20 questions. Other catalogs surveyed on 2026-12-16 and kept out of the automatic path for now: `Agent-Threat-Rule/agent-threat-rules` (MIT, 848 rules and 9,762 test-case inputs, whose `triggered/not_triggered` labels are rule-match outcomes rather than semantic answers and need a mapping review first), `drk-ram/owasp-asi-agentic-security-benchmark-100` (Apache-2.0, 100 rows, needs a new object-state question), `ahmedandaloes/security-decisions` (Apache-2.0, 253,291 rows in a 674 MB JSONL, needs streaming), OWASP pages and PDFs (no canonical machine-readable taxonomy; kept as pinned identifiers), SigmaHQ and Elastic detection rules (wrong abstraction and restrictive licences), and promptfoo, garak, PyRIT and CyberSecEval (seed/probe generators without closed labels).
@@ -205,7 +205,7 @@ Exit codes: `0` no changes, `10` candidates applied to the clone, `20` blocked.
 
 ## Agent integration
 
-- MCP `security_check` on the Jina Remote MCP Server (`https://mcp.jina.ai/v1`): pass `state`, a required `pack`, and optional `question_ids`; it fetches the latest catalog from this repository's `main` branch with a bundled snapshot fallback, calls `jina-decision-v1`, and returns compact thresholded labels with ATLAS and OWASP mappings. Use it instead of hand-building a question list; use the server's `decide` tool for custom questions.
+- MCP `security_check` on the Jina Remote MCP Server (`https://mcp.jina.ai/v1`): pass `state`, a required `pack`, and optional `question_ids`; it fetches the latest catalog from this repository's `main` branch with a bundled snapshot fallback, calls [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1), and returns compact thresholded labels with ATLAS and OWASP mappings. Use it instead of hand-building a question list; use the server's `decide` tool for custom questions.
 - `skills/security-questions/SKILL.md`: installable agent skill with exact commands, pack table, response shapes, and threshold rules (`npx skills add jina-ai/security-questions --skill security-questions`).
 - `llms.txt`: short map of machine-readable endpoints.
 - `index.json`: catalog of all questions, packs, checksums, mappings, state formats, and answer set counts.
@@ -237,7 +237,7 @@ Apache-2.0 for questions, schemas, scripts, and hand-written examples. Answer se
 
 ## Citation
 
-If you use this library with `jina-decision-v1`, cite the technical report:
+If you use this library with [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1), cite the technical report:
 
 ```bibtex
 @techreport{krasakis2026decision,

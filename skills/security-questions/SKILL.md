@@ -8,7 +8,7 @@ metadata:
 
 # Security questions
 
-A versioned library of 33 closed security questions in 8 packs. Each question is an API-ready entry for `POST https://api.jina.ai/v1/decisions` with `model: jina-decision-v1`, a `state`, and the question's `type`, `instructions`, and `criteria`. Use a release tag, not `main`, in production.
+A versioned library of 33 closed security questions in 8 packs. Each question is an API-ready entry for `POST https://api.jina.ai/v1/decisions` with `model: jina-decision-v1`, a `state`, and the question's `type`, `instructions`, and `criteria`. The model is [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). Use a release tag, not `main`, in production.
 
 ## Commands
 
@@ -77,7 +77,7 @@ Live response shape verified 2026-12-16 (numbers below are illustrative):
 
 ## Labelled states
 
-`answersets/<question-id>.jsonl` has one labelled state per line with `answer` in criteria key space (`"true"`/`"false"`, option key, or `"0".."n-1"`), plus source dataset, split, id, URL, and licence. Use them as regression fixtures and separability checks, not production threshold calibrators. `BASELINES.md` records `jina-decision-v1` metrics on the examples and answer sets.
+`answersets/<question-id>.jsonl` has one labelled state per line with `answer` in criteria key space (`"true"`/`"false"`, option key, or `"0".."n-1"`), plus source dataset, split, id, URL, and licence. Use them as regression fixtures and separability checks, not production threshold calibrators. `BASELINES.md` records [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) metrics on the examples and answer sets.
 
 ## References
 

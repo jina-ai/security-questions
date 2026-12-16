@@ -218,7 +218,7 @@ def build_outputs(root: Path) -> dict[Path, str]:
         lines = [
             "# Baseline metrics",
             "",
-            f"`{baseline['model']}` on the shipped examples and answer sets, evaluated {baseline['evaluated']}.",
+            f"[`{baseline['model']}`](https://huggingface.co/jinaai/jina-decision-v1) on the shipped examples and answer sets, evaluated {baseline['evaluated']}.",
             "Regenerate with `JINA_API_KEY=... python scripts/evaluate.py`. Answer sets are evaluation fixtures;",
             "default thresholds are starting points, not calibrated production cutoffs. Empty cells have no shipped",
             "answer set yet.",

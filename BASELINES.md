@@ -1,6 +1,6 @@
 # Baseline metrics
 
-`jina-decision-v1` on the shipped examples and answer sets, evaluated 2026-12-16.
+[`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on the shipped examples and answer sets, evaluated 2026-12-16.
 Regenerate with `JINA_API_KEY=... python scripts/evaluate.py`. Answer sets are evaluation fixtures;
 default thresholds are starting points, not calibrated production cutoffs. Empty cells have no shipped
 answer set yet.

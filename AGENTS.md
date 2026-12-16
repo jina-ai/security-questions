@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository publishes closed security questions and labelled answer sets for `jina-decision-v1`, mapped to MITRE ATLAS and OWASP.
+This repository publishes closed security questions and labelled answer sets for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1), mapped to MITRE ATLAS and OWASP.
 
 ## Using the library from another project
 
