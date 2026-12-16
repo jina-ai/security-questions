@@ -1,6 +1,6 @@
 # security-questions
 
-> Closed security questions with answer sets for jina-decision-v1 (https://huggingface.co/jinaai/jina-decision-v1), mapped to MITRE ATLAS 2026.11 and OWASP LLM / Agentic 2026. 33 questions in 8 packs, 469 labelled states in 25 answer sets, baseline metrics recorded.
+> Closed security questions with answer sets for jina-decision-v1 (https://huggingface.co/jinaai/jina-decision-v1), mapped to MITRE ATLAS 2026.11 and OWASP LLM / Agentic 2026. 33 questions in 8 packs, 469 labelled states in 25 answer sets, baseline metrics recorded. Catalog refreshed weekly.
 
 ## Use
 
