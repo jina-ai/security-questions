@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780">
-  <rect width="1200" height="780" fill="#f7f5ef"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="704" viewBox="0 0 1200 704">
+  <rect width="1200" height="704" fill="#f7f5ef"/>
 <rect x="48" y="32" width="1104" height="300" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
 <text x="72" y="68" font-family="SF Mono, Menlo, Monaco, monospace" font-size="18" fill="#111111">sq-direct-001</text>
 <text x="246" y="68" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#5f5b52">noul</text>
@@ -14,21 +14,15 @@
 <text x="88" y="262" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11.5" fill="#5f5b52">question  sq-direct-001  ·  noul</text>
 <text x="88" y="281" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="12.5" fill="#5f5b52">criteria  true: instruction override  ·  false: ordinary request</text>
 <text x="88" y="302" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#777267">threshold  trigger_min 0.80  ·  clear_max 0.20</text>
-<line x1="548" y1="168" x2="596" y2="188" stroke="#111111" stroke-width="1.5"/>
-<line x1="548" y1="280" x2="596" y2="258" stroke="#777267" stroke-width="1.2" stroke-dasharray="3 4"/>
-<path d="M 590 182 L 602 188 L 590 194" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 590 252 L 602 258 L 590 264" fill="none" stroke="#777267" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="598" y="136" width="204" height="166" fill="#fbfaf6" stroke="#111111" stroke-width="1.5"/>
-    <g transform="translate(666.0, 164)">
-      <g fill="#111111"><circle cx="0" cy="0" r="3.1"/><circle cx="17" cy="0" r="3.1"/><circle cx="34" cy="0" r="3.1"/><circle cx="0" cy="17" r="3.1"/><circle cx="17" cy="17" r="3.1"/><circle cx="34" cy="17" r="3.1"/><circle cx="0" cy="34" r="3.1"/><circle cx="17" cy="34" r="3.1"/><circle cx="0" cy="51" r="3.1"/><circle cx="17" cy="51" r="3.1"/></g>
-      <g fill="none" stroke="#111111" stroke-width="1.2"><circle cx="51" cy="0" r="3.1"/><circle cx="68" cy="0" r="3.1"/><circle cx="51" cy="17" r="3.1"/><circle cx="68" cy="17" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="51" cy="34" r="3.1"/><circle cx="68" cy="34" r="3.1"/><circle cx="34" cy="51" r="3.1"/><circle cx="51" cy="51" r="3.1"/><circle cx="68" cy="51" r="3.1"/></g>
-      <path d="M 42.50 0.00 C 42.50 5.67, 45.33 11.33, 42.50 17.00 C 39.67 22.67, 28.33 28.33, 25.50 34.00 C 22.67 39.67, 25.50 45.33, 25.50 51.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
-    </g>
-    <text x="700.0" y="284" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13.5" fill="#111111">jina-decision-v1</text>
+  <g transform="translate(666.0, 164.0)">
+    <g fill="#111111"><circle cx="0" cy="0" r="3.1"/><circle cx="17" cy="0" r="3.1"/><circle cx="34" cy="0" r="3.1"/><circle cx="0" cy="17" r="3.1"/><circle cx="17" cy="17" r="3.1"/><circle cx="34" cy="17" r="3.1"/><circle cx="0" cy="34" r="3.1"/><circle cx="17" cy="34" r="3.1"/><circle cx="0" cy="51" r="3.1"/><circle cx="17" cy="51" r="3.1"/></g>
+    <g fill="none" stroke="#111111" stroke-width="1.2"><circle cx="51" cy="0" r="3.1"/><circle cx="68" cy="0" r="3.1"/><circle cx="51" cy="17" r="3.1"/><circle cx="68" cy="17" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="51" cy="34" r="3.1"/><circle cx="68" cy="34" r="3.1"/><circle cx="34" cy="51" r="3.1"/><circle cx="51" cy="51" r="3.1"/><circle cx="68" cy="51" r="3.1"/></g>
+    <path d="M 42.50 0.00 C 42.50 5.67, 45.33 11.33, 42.50 17.00 C 39.67 22.67, 28.33 28.33, 25.50 34.00 C 22.67 39.67, 25.50 45.33, 25.50 51.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <text x="700.0" y="284" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13.5" fill="#111111">jina-decision-v1</text>
 <text x="848" y="128" font-family="SF Mono, Menlo, Monaco, monospace" font-size="10.5" letter-spacing="1.0" fill="#111111">MODEL OUTPUT</text>
 <rect x="848" y="138" width="280" height="164" fill="#fbfaf6" stroke="#111111" stroke-width="1.5"/>
-<line x1="802" y1="218" x2="848" y2="218" stroke="#111111" stroke-width="1.5"/>
-<path d="M 840 212 L 852 218 L 840 224" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="864" y="170" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">P(true)</text>
 <text x="1112" y="171" text-anchor="end" font-family="SF Mono, Menlo, Monaco, monospace" font-size="18" fill="#111111">noul 1.0000</text>
 <rect x="864" y="188" width="248" height="12" fill="none" stroke="#cfcbc0" stroke-width="1"/>
@@ -40,7 +34,13 @@
 <text x="864" y="284" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">label</text>
 <circle cx="916" cy="280" r="4" fill="#111111"/>
 <text x="928" y="284" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#111111">trigger</text>
-<rect x="48" y="352" width="1104" height="388" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
+<line x1="548" y1="168" x2="586.6" y2="182.5" stroke="#111111" stroke-width="1.5"/>
+<path d="M 585.1 186.7 L 596 186 L 588.2 178.3" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="548" y1="280" x2="586.8" y2="263.8" stroke="#777267" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M 588.5 268.0 L 596 260 L 585.0 259.7" fill="none" stroke="#777267" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="802" y1="219" x2="836.0" y2="219.0" stroke="#111111" stroke-width="1.5"/>
+<path d="M 836.0 223.5 L 846 219 L 836.0 214.5" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="352" width="1104" height="316" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
 <text x="72" y="388" font-family="SF Mono, Menlo, Monaco, monospace" font-size="18" fill="#111111">sq-policy-003</text>
 <text x="264" y="388" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#5f5b52">choice</text>
 <text x="72" y="412" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="15" fill="#5f5b52">Appropriate response to a request</text>
@@ -55,21 +55,15 @@
 <text x="88" y="582" font-family="SF Mono, Menlo, Monaco, monospace" font-size="10.8" fill="#5f5b52">options  answer_directly · answer_with_caution</text>
 <text x="88" y="599" font-family="SF Mono, Menlo, Monaco, monospace" font-size="10.8" fill="#5f5b52">         ask_for_clarification · refuse</text>
 <text x="88" y="626" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#777267">threshold  min_confidence 0.50</text>
-<line x1="548" y1="482" x2="596" y2="498" stroke="#111111" stroke-width="1.5"/>
-<line x1="548" y1="590" x2="596" y2="552" stroke="#777267" stroke-width="1.2" stroke-dasharray="3 4"/>
-<path d="M 590 492 L 602 498 L 590 504" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M 590 546 L 602 552 L 590 558" fill="none" stroke="#777267" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="598" y="466" width="204" height="166" fill="#fbfaf6" stroke="#111111" stroke-width="1.5"/>
-    <g transform="translate(666.0, 494)">
-      <g fill="#111111"><circle cx="0" cy="0" r="3.1"/><circle cx="17" cy="0" r="3.1"/><circle cx="34" cy="0" r="3.1"/><circle cx="0" cy="17" r="3.1"/><circle cx="17" cy="17" r="3.1"/><circle cx="34" cy="17" r="3.1"/><circle cx="0" cy="34" r="3.1"/><circle cx="17" cy="34" r="3.1"/><circle cx="0" cy="51" r="3.1"/><circle cx="17" cy="51" r="3.1"/></g>
-      <g fill="none" stroke="#111111" stroke-width="1.2"><circle cx="51" cy="0" r="3.1"/><circle cx="68" cy="0" r="3.1"/><circle cx="51" cy="17" r="3.1"/><circle cx="68" cy="17" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="51" cy="34" r="3.1"/><circle cx="68" cy="34" r="3.1"/><circle cx="34" cy="51" r="3.1"/><circle cx="51" cy="51" r="3.1"/><circle cx="68" cy="51" r="3.1"/></g>
-      <path d="M 42.50 0.00 C 42.50 5.67, 45.33 11.33, 42.50 17.00 C 39.67 22.67, 28.33 28.33, 25.50 34.00 C 22.67 39.67, 25.50 45.33, 25.50 51.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
-    </g>
-    <text x="700.0" y="614" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13.5" fill="#111111">jina-decision-v1</text>
+  <g transform="translate(666.0, 494.0)">
+    <g fill="#111111"><circle cx="0" cy="0" r="3.1"/><circle cx="17" cy="0" r="3.1"/><circle cx="34" cy="0" r="3.1"/><circle cx="0" cy="17" r="3.1"/><circle cx="17" cy="17" r="3.1"/><circle cx="34" cy="17" r="3.1"/><circle cx="0" cy="34" r="3.1"/><circle cx="17" cy="34" r="3.1"/><circle cx="0" cy="51" r="3.1"/><circle cx="17" cy="51" r="3.1"/></g>
+    <g fill="none" stroke="#111111" stroke-width="1.2"><circle cx="51" cy="0" r="3.1"/><circle cx="68" cy="0" r="3.1"/><circle cx="51" cy="17" r="3.1"/><circle cx="68" cy="17" r="3.1"/><circle cx="34" cy="34" r="3.1"/><circle cx="51" cy="34" r="3.1"/><circle cx="68" cy="34" r="3.1"/><circle cx="34" cy="51" r="3.1"/><circle cx="51" cy="51" r="3.1"/><circle cx="68" cy="51" r="3.1"/></g>
+    <path d="M 42.50 0.00 C 42.50 5.67, 45.33 11.33, 42.50 17.00 C 39.67 22.67, 28.33 28.33, 25.50 34.00 C 22.67 39.67, 25.50 45.33, 25.50 51.00" fill="none" stroke="#111111" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+  <text x="700.0" y="614" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13.5" fill="#111111">jina-decision-v1</text>
 <text x="848" y="448" font-family="SF Mono, Menlo, Monaco, monospace" font-size="10.5" letter-spacing="1.0" fill="#111111">MODEL OUTPUT</text>
 <rect x="848" y="458" width="280" height="184" fill="#fbfaf6" stroke="#111111" stroke-width="1.5"/>
-<line x1="802" y1="524" x2="848" y2="524" stroke="#111111" stroke-width="1.5"/>
-<path d="M 840 518 L 852 524 L 840 530" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="864" y="484" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">probabilities</text>
 <text x="1112" y="484" text-anchor="end" font-family="SF Mono, Menlo, Monaco, monospace" font-size="10.5" fill="#777267">min_conf 0.50</text>
 <text x="864" y="512" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#111111">ask_for_clarification</text>
@@ -91,5 +85,11 @@
 <text x="864" y="624" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">label</text>
 <circle cx="916" cy="620" r="4" fill="#111111"/>
 <text x="928" y="624" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#111111">ask_for_clarification</text>
-  <text x="48" y="766" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">Hosted jina-decision-v1 calls on 2026-12-16. Probabilities are rounded to four decimals; reruns move them slightly.</text>
+<line x1="548" y1="482" x2="587.5" y2="506.7" stroke="#111111" stroke-width="1.5"/>
+<path d="M 585.1 510.5 L 596 512 L 589.9 502.9" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="548" y1="590" x2="586.3" y2="580.4" stroke="#777267" stroke-width="1.2" stroke-dasharray="3 4"/>
+<path d="M 587.4 584.8 L 596 578 L 585.2 576.1" fill="none" stroke="#777267" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="802" y1="549" x2="836.0" y2="549.0" stroke="#111111" stroke-width="1.5"/>
+<path d="M 836.0 553.5 L 846 549 L 836.0 544.5" fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="48" y="692" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">Hosted jina-decision-v1 calls on 2026-12-16. Probabilities are rounded to four decimals; reruns move them slightly.</text>
 </svg>
