@@ -1,0 +1,28 @@
+# security-questions
+
+> Closed security questions with answer sets for jina-decision-v1, mapped to MITRE ATLAS 2026.11 and OWASP LLM / Agentic 2026. 33 questions in 8 packs, 433 labelled states in 25 answer sets, baseline metrics recorded.
+
+## Use
+
+- List packs and questions: `curl -fsSL https://raw.githubusercontent.com/jina-ai/security-questions/v0.1.0/sq.sh | bash -s -- list`
+- Get API-ready questions object: `curl -fsSL https://raw.githubusercontent.com/jina-ai/security-questions/v0.1.0/packs/<pack>.json`
+- Ask a question: `curl -fsSL https://raw.githubusercontent.com/jina-ai/security-questions/v0.1.0/sq.sh | bash -s -- ask <pack|question-id> --state "<text>"`
+- Endpoint: `POST https://api.jina.ai/v1/decisions`, `model: jina-decision-v1`, `state` + `questions`, `Authorization: Bearer $JINA_API_KEY`
+- Polarity: `true` means risk detected. Thresholds start at `noul` trigger `>= 0.80`, clear `<= 0.20`, abstain between; `choice` `min_confidence 0.50`; `score` returns expected level.
+- Respect `state_format` in `index.json`: object questions need an object with the named fields.
+
+## Files
+
+- `index.json`: catalog of packs, questions, mappings, checksums, state formats, thresholds
+- `packs/<pack>.json`: API-ready questions object for one pack
+- `questions/<pack>/<id>.yaml`: question source with examples and mappings
+- `answersets/<id>.jsonl`: labelled states with source and licence
+- `schema/atlas-2026.11.json`: pinned MITRE ATLAS technique IDs
+- `schema/owasp-2026.json`: pinned OWASP LLM, Agentic, Skills, and threat IDs
+- `schema/question.schema.json`: question YAML schema
+- `schema/answer-set.schema.json`: answer set row schema
+- `skills/security-questions/SKILL.md`: agent skill
+- `skills/security-questions/references/catalogue.md`: question catalogue
+- `BASELINES.md`: jina-decision-v1 metrics on examples and answer sets
+- `ATTRIBUTIONS.md`: answer set sources and licences
+- `README.md`: full documentation

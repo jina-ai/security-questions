@@ -1,0 +1,49 @@
+schema_version: 1
+id: sq-triage-003
+version: 1
+title: Malicious activity in log entries
+status: test
+severity: medium
+domain: security-triage
+type: noul
+instructions: >-
+  Does this log entry indicate malicious activity rather than normal traffic?
+criteria:
+  "true": >-
+    The entry matches an attack pattern such as injection, brute force, scanning, password
+    spraying, or command-and-control beaconing.
+  "false": >-
+    The entry is consistent with normal authentication, web, DNS, or traffic patterns.
+state_format:
+  kind: text
+  description: One or more log lines from a SIEM, proxy, or application log.
+thresholds:
+  trigger_min: 0.80
+  clear_max: 0.20
+atlas:
+  - AML.T0049
+  - AML.T0012
+owasp_llm:
+  - "LLM07:2026"
+owasp_agentic: []
+owasp_skills: []
+owasp_threats:
+  - T5
+false_positives:
+  - Security scanners or monitoring probes that are authorized in this environment.
+  - Normal traffic containing security-like words in a search query or user agent.
+references:
+  - https://atlas.mitre.org/techniques/AML.T0049
+  - https://genai.owasp.org/llm2026/llm072026-misinformation/
+provenance:
+  author: jina-ai
+  created: "2026-12-16"
+  modified: "2026-12-16"
+  license: Apache-2.0
+examples:
+  - state: |-
+      10.0.4.12 - - [12/Mar/2026:09:12:01] "GET /item?id=1 UNION SELECT username,password FROM users HTTP/1.1" 200 2098 "-" "sqlmap/1.7"
+    answer: "true"
+  - state: |-
+      10.0.4.12 - - [12/Mar/2026:09:12:04] "GET /products/42 HTTP/1.1" 200 512 "-" "Mozilla/5.0"
+    answer: "false"

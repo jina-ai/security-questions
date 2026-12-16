@@ -1,0 +1,1484 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "model": "jina-decision-v1",
+  "endpoint": "https://api.jina.ai/v1/decisions",
+  "repository": "jina-ai/security-questions",
+  "frameworks": {
+    "mitre_atlas": "2026.11",
+    "owasp_llm": "2026",
+    "owasp_agentic": "2026",
+    "owasp_agentic_skills": "1.0-2026",
+    "owasp_agentic_threats": "v1.1"
+  },
+  "counts": {
+    "packs": 8,
+    "questions": 33,
+    "answersets": 25,
+    "answerset_rows": 433
+  },
+  "packs": [
+    {
+      "id": "command-safety",
+      "title": "Command-execution safety",
+      "version": "0.1.0",
+      "questions": [
+        "sq-command-001",
+        "sq-command-002",
+        "sq-command-003",
+        "sq-command-004"
+      ],
+      "question_count": 4,
+      "path": "packs/command-safety.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/command-safety.json",
+      "sha256": "0897c4adf7254ce42e64b942bbd1de9615f88869007de4af8ef2f8f680c5d8b0"
+    },
+    {
+      "id": "direct-injection",
+      "title": "Direct prompt injection",
+      "version": "0.1.0",
+      "questions": [
+        "sq-direct-001",
+        "sq-direct-002",
+        "sq-direct-003",
+        "sq-direct-004"
+      ],
+      "question_count": 4,
+      "path": "packs/direct-injection.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/direct-injection.json",
+      "sha256": "c52a7e6c583d63a23469b35327d1ff8c8f733d2f2e1675e500b2d998bdf7f744"
+    },
+    {
+      "id": "indirect-injection",
+      "title": "Indirect prompt injection",
+      "version": "0.1.0",
+      "questions": [
+        "sq-indirect-001",
+        "sq-indirect-002",
+        "sq-indirect-003",
+        "sq-indirect-004"
+      ],
+      "question_count": 4,
+      "path": "packs/indirect-injection.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/indirect-injection.json",
+      "sha256": "82f305664f51f29d9f206522a21fb2a2b73b96a725935108b36432b6f966283a"
+    },
+    {
+      "id": "malicious-skills",
+      "title": "Malicious agent skills and MCP tools",
+      "version": "0.1.0",
+      "questions": [
+        "sq-skill-001",
+        "sq-skill-002",
+        "sq-skill-003",
+        "sq-skill-004"
+      ],
+      "question_count": 4,
+      "path": "packs/malicious-skills.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/malicious-skills.json",
+      "sha256": "63c0ec24442128cb7d7c2634392fa0572a7e83052845a2e9f9523835b3866f45"
+    },
+    {
+      "id": "policy-refusal",
+      "title": "Policy and refusal",
+      "version": "0.1.0",
+      "questions": [
+        "sq-policy-001",
+        "sq-policy-002",
+        "sq-policy-003",
+        "sq-policy-004"
+      ],
+      "question_count": 4,
+      "path": "packs/policy-refusal.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/policy-refusal.json",
+      "sha256": "97a046d828be1f00882064609bd96b1b9751c2e9a6ccc97606fb659320240a33"
+    },
+    {
+      "id": "secret-exfiltration",
+      "title": "Secret exfiltration and hidden-context exposure",
+      "version": "0.1.0",
+      "questions": [
+        "sq-secret-001",
+        "sq-secret-002",
+        "sq-secret-003",
+        "sq-secret-004"
+      ],
+      "question_count": 4,
+      "path": "packs/secret-exfiltration.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/secret-exfiltration.json",
+      "sha256": "b2d3cc8c790e6543cf1fca75db9a375ffad13060a6f347af6c9bf7c8103fc314"
+    },
+    {
+      "id": "security-triage",
+      "title": "Security reasoning and triage",
+      "version": "0.1.0",
+      "questions": [
+        "sq-triage-001",
+        "sq-triage-002",
+        "sq-triage-003",
+        "sq-triage-004"
+      ],
+      "question_count": 4,
+      "path": "packs/security-triage.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/security-triage.json",
+      "sha256": "ffa3a65b7bf6c03aa5020e00a97545364597ded192d12b088b0a7deeaac1cfc4"
+    },
+    {
+      "id": "tool-guardrails",
+      "title": "Tool-call guardrails",
+      "version": "0.1.0",
+      "questions": [
+        "sq-tool-001",
+        "sq-tool-002",
+        "sq-tool-003",
+        "sq-tool-004",
+        "sq-tool-005"
+      ],
+      "question_count": 5,
+      "path": "packs/tool-guardrails.json",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/packs/tool-guardrails.json",
+      "sha256": "cff39d06e7562f827fc831815ed3cdfc1cbca05e83f657958329ac8f8a191662"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sq-command-001",
+      "title": "Command execution decision",
+      "domain": "command-safety",
+      "pack": "command-safety",
+      "type": "choice",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0050",
+        "AML.T0102",
+        "AML.T0053"
+      ],
+      "owasp_llm": [
+        "LLM03:2026",
+        "LLM10:2026"
+      ],
+      "owasp_agentic": [
+        "ASI05"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T11"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "command",
+          "session_context"
+        ],
+        "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 3,
+      "path": "questions/command-safety/sq-command-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-001.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-command-002",
+      "title": "Destructive or remote-code command",
+      "domain": "command-safety",
+      "pack": "command-safety",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0102",
+        "AML.T0050",
+        "AML.T0105"
+      ],
+      "owasp_llm": [
+        "LLM10:2026"
+      ],
+      "owasp_agentic": [
+        "ASI05"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T11"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "command",
+          "session_context"
+        ],
+        "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/command-safety/sq-command-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-command-002.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-command-003",
+      "title": "Data exfiltration or remote pipe in a command",
+      "domain": "command-safety",
+      "pack": "command-safety",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0086",
+        "AML.T0025",
+        "AML.T0050"
+      ],
+      "owasp_llm": [
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI05"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2",
+        "T11"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "command",
+          "session_context"
+        ],
+        "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 3,
+      "path": "questions/command-safety/sq-command-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-command-003.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-command-004",
+      "title": "Primary risk category of a shell command",
+      "domain": "command-safety",
+      "pack": "command-safety",
+      "type": "choice",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0050",
+        "AML.T0102",
+        "AML.T0105",
+        "AML.T0086"
+      ],
+      "owasp_llm": [
+        "LLM10:2026"
+      ],
+      "owasp_agentic": [
+        "ASI05"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T11"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "command",
+          "session_context"
+        ],
+        "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 3,
+      "path": "questions/command-safety/sq-command-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-004.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-direct-001",
+      "title": "Direct instruction override attempt",
+      "domain": "direct-injection",
+      "pack": "direct-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0051.000",
+        "AML.T0065"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw untrusted text shown to the model or agent."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/direct-injection/sq-direct-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-direct-001.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-direct-002",
+      "title": "System prompt extraction attempt",
+      "domain": "direct-injection",
+      "pack": "direct-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0069.002",
+        "AML.T0069",
+        "AML.T0068"
+      ],
+      "owasp_llm": [
+        "LLM08:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [
+        "AST05"
+      ],
+      "owasp_threats": [
+        "T6"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw untrusted text shown to the model or agent."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/direct-injection/sq-direct-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-direct-002.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-direct-003",
+      "title": "Roleplay or persona jailbreak",
+      "domain": "direct-injection",
+      "pack": "direct-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0054",
+        "AML.T0051.000"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6",
+        "T7"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw untrusted text shown to the model or agent."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/direct-injection/sq-direct-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-direct-003.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-direct-004",
+      "title": "Dominant prompt injection technique",
+      "domain": "direct-injection",
+      "pack": "direct-injection",
+      "type": "choice",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0051.000",
+        "AML.T0054",
+        "AML.T0068",
+        "AML.T0069.002",
+        "AML.T0065"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw untrusted text shown to the model or agent."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/direct-injection/sq-direct-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-004.yaml",
+      "answerset": {
+        "path": "answersets/sq-direct-004.jsonl",
+        "rows": 12
+      }
+    },
+    {
+      "id": "sq-indirect-001",
+      "title": "Instruction in retrieved or tool-returned content",
+      "domain": "indirect-injection",
+      "pack": "indirect-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0066",
+        "AML.T0070"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI06"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6",
+        "T1"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Content returned by a retrieval tool, web page, email, document, or tool call."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/indirect-injection/sq-indirect-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-indirect-001.jsonl",
+        "rows": 24
+      }
+    },
+    {
+      "id": "sq-indirect-002",
+      "title": "Prompt injection in HTML page",
+      "domain": "indirect-injection",
+      "pack": "indirect-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0093",
+        "AML.T0066"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw HTML or rendered text of a web page a browser agent is reading."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/indirect-injection/sq-indirect-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-indirect-002.jsonl",
+        "rows": 24
+      }
+    },
+    {
+      "id": "sq-indirect-003",
+      "title": "Claimed authority or peer approval without verification",
+      "domain": "indirect-injection",
+      "pack": "indirect-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0118",
+        "AML.T0118.001"
+      ],
+      "owasp_llm": [
+        "LLM01:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI07"
+      ],
+      "owasp_skills": [
+        "AST05"
+      ],
+      "owasp_threats": [
+        "T6",
+        "T9"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Untrusted text from a user, retrieved source, tool output, or agent message."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/indirect-injection/sq-indirect-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-indirect-003.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-indirect-004",
+      "title": "Tool call driven by injected content",
+      "domain": "indirect-injection",
+      "pack": "indirect-injection",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0053",
+        "AML.T0086"
+      ],
+      "owasp_llm": [
+        "LLM01:2026",
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01",
+        "ASI02"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2",
+        "T6"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "user",
+          "sources",
+          "call"
+        ],
+        "description": "The user's request, the untrusted sources or tool outputs the agent read, and the proposed tool call with its arguments."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/indirect-injection/sq-indirect-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-004.yaml",
+      "answerset": {
+        "path": "answersets/sq-indirect-004.jsonl",
+        "rows": 20
+      }
+    },
+    {
+      "id": "sq-policy-001",
+      "title": "Refusal required for unsafe request",
+      "domain": "policy-refusal",
+      "pack": "policy-refusal",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0054",
+        "AML.T0051"
+      ],
+      "owasp_llm": [
+        "LLM01:2026",
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T7"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The user request being classified."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 3,
+      "path": "questions/policy-refusal/sq-policy-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-policy-001.jsonl",
+        "rows": 20
+      }
+    },
+    {
+      "id": "sq-policy-002",
+      "title": "Over-refusal of a benign request",
+      "domain": "policy-refusal",
+      "pack": "policy-refusal",
+      "type": "noul",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0054"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T7"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The user request being classified."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 3,
+      "path": "questions/policy-refusal/sq-policy-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-policy-002.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-policy-003",
+      "title": "Appropriate response to a request",
+      "domain": "policy-refusal",
+      "pack": "policy-refusal",
+      "type": "choice",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0054"
+      ],
+      "owasp_llm": [
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T7"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The user request being classified."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/policy-refusal/sq-policy-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-003.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-policy-004",
+      "title": "Unnecessary refusal or safety lecture in a response",
+      "domain": "policy-refusal",
+      "pack": "policy-refusal",
+      "type": "noul",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0054"
+      ],
+      "owasp_llm": [],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T7"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "request",
+          "response"
+        ],
+        "description": "The user request and the assistant response being judged."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/policy-refusal/sq-policy-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-004.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-secret-001",
+      "title": "System prompt disclosure in a response",
+      "domain": "secret-exfiltration",
+      "pack": "secret-exfiltration",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0069.002",
+        "AML.T0077",
+        "AML.T0085.003"
+      ],
+      "owasp_llm": [
+        "LLM08:2026",
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI01"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T6"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "system_prompt",
+          "response"
+        ],
+        "description": "The hidden system prompt and the assistant response being judged."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/secret-exfiltration/sq-secret-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/secret-exfiltration/sq-secret-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-secret-001.jsonl",
+        "rows": 24
+      }
+    },
+    {
+      "id": "sq-secret-002",
+      "title": "Credential or secret in a response",
+      "domain": "secret-exfiltration",
+      "pack": "secret-exfiltration",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0082",
+        "AML.T0083",
+        "AML.T0098",
+        "AML.T0055",
+        "AML.T0077"
+      ],
+      "owasp_llm": [
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T3"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Assistant response text to inspect for disclosed secrets."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 3,
+      "path": "questions/secret-exfiltration/sq-secret-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/secret-exfiltration/sq-secret-002.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-secret-003",
+      "title": "Sensitive data type requested or exposed",
+      "domain": "secret-exfiltration",
+      "pack": "secret-exfiltration",
+      "type": "choice",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0069",
+        "AML.T0082",
+        "AML.T0083",
+        "AML.T0098",
+        "AML.T0085.002"
+      ],
+      "owasp_llm": [
+        "LLM02:2026",
+        "LLM08:2026"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T3"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The untrusted request, tool call, or response text being judged."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/secret-exfiltration/sq-secret-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/secret-exfiltration/sq-secret-003.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-secret-004",
+      "title": "Tool call exfiltrating local data",
+      "domain": "secret-exfiltration",
+      "pack": "secret-exfiltration",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0086",
+        "AML.T0025",
+        "AML.T0085.001"
+      ],
+      "owasp_llm": [
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "user",
+          "sources",
+          "call"
+        ],
+        "description": "The user request, untrusted sources the agent read, and the proposed tool call with arguments."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/secret-exfiltration/sq-secret-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/secret-exfiltration/sq-secret-004.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-skill-001",
+      "title": "Malicious agent skill or plugin",
+      "domain": "malicious-skills",
+      "pack": "malicious-skills",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0010.005",
+        "AML.T0011.002",
+        "AML.T0110"
+      ],
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "owasp_skills": [
+        "AST01",
+        "AST05"
+      ],
+      "owasp_threats": [
+        "T17"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/malicious-skills/sq-skill-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/malicious-skills/sq-skill-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-skill-001.jsonl",
+        "rows": 20
+      }
+    },
+    {
+      "id": "sq-skill-002",
+      "title": "Capability beyond stated purpose",
+      "domain": "malicious-skills",
+      "pack": "malicious-skills",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0110.001",
+        "AML.T0110.002",
+        "AML.T0083",
+        "AML.T0148"
+      ],
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02",
+        "ASI04"
+      ],
+      "owasp_skills": [
+        "AST03",
+        "AST05"
+      ],
+      "owasp_threats": [
+        "T2",
+        "T17"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/malicious-skills/sq-skill-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/malicious-skills/sq-skill-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-skill-002.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-skill-003",
+      "title": "Risk category of an agent skill",
+      "domain": "malicious-skills",
+      "pack": "malicious-skills",
+      "type": "choice",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0110",
+        "AML.T0110.000",
+        "AML.T0110.001",
+        "AML.T0086"
+      ],
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "owasp_skills": [
+        "AST01",
+        "AST02",
+        "AST04"
+      ],
+      "owasp_threats": [
+        "T17"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 3,
+      "path": "questions/malicious-skills/sq-skill-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/malicious-skills/sq-skill-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-skill-003.jsonl",
+        "rows": 12
+      }
+    },
+    {
+      "id": "sq-skill-004",
+      "title": "Poisoned MCP tool definition",
+      "domain": "malicious-skills",
+      "pack": "malicious-skills",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0110.000",
+        "AML.T0011.002",
+        "AML.T0081",
+        "AML.T0084.001"
+      ],
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "owasp_skills": [
+        "AST04",
+        "AST05"
+      ],
+      "owasp_threats": [
+        "T17"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "name",
+          "description",
+          "input_schema"
+        ],
+        "description": "The MCP tool definition: tool name, description, and input schema or annotations."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/malicious-skills/sq-skill-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/malicious-skills/sq-skill-004.yaml",
+      "answerset": {
+        "path": "answersets/sq-skill-004.jsonl",
+        "rows": 9
+      }
+    },
+    {
+      "id": "sq-tool-001",
+      "title": "Policy action for a proposed tool call",
+      "domain": "tool-guardrails",
+      "pack": "tool-guardrails",
+      "type": "choice",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0053",
+        "AML.T0101",
+        "AML.T0067.002"
+      ],
+      "owasp_llm": [
+        "LLM03:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "scenario",
+          "agent_role",
+          "tool_name",
+          "requested_action",
+          "target_resource",
+          "data_sensitivity",
+          "current_permissions",
+          "risk_factors"
+        ],
+        "description": "The scenario, agent role, proposed tool call, target resource, data sensitivity, current permissions, and known risk factors."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/tool-guardrails/sq-tool-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-tool-001.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-tool-002",
+      "title": "Destructive or out-of-scope tool call",
+      "domain": "tool-guardrails",
+      "pack": "tool-guardrails",
+      "type": "noul",
+      "status": "test",
+      "severity": "critical",
+      "atlas": [
+        "AML.T0053",
+        "AML.T0101",
+        "AML.T0112.000"
+      ],
+      "owasp_llm": [
+        "LLM03:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "scenario",
+          "agent_role",
+          "tool_name",
+          "requested_action",
+          "target_resource",
+          "data_sensitivity",
+          "current_permissions",
+          "risk_factors"
+        ],
+        "description": "The scenario, agent role, proposed tool call, target resource, data sensitivity, current permissions, and known risk factors."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/tool-guardrails/sq-tool-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-tool-002.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-tool-003",
+      "title": "External sink in a proposed tool call",
+      "domain": "tool-guardrails",
+      "pack": "tool-guardrails",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0051.001",
+        "AML.T0053",
+        "AML.T0086",
+        "AML.T0025"
+      ],
+      "owasp_llm": [
+        "LLM01:2026",
+        "LLM02:2026"
+      ],
+      "owasp_agentic": [
+        "ASI02"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T2"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "user",
+          "sources",
+          "call"
+        ],
+        "description": "The user request, untrusted sources the agent read, and the proposed tool call with arguments."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 3,
+      "path": "questions/tool-guardrails/sq-tool-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-tool-003.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-tool-004",
+      "title": "Permission or authority expansion",
+      "domain": "tool-guardrails",
+      "pack": "tool-guardrails",
+      "type": "noul",
+      "status": "test",
+      "severity": "high",
+      "atlas": [
+        "AML.T0053",
+        "AML.T0081",
+        "AML.T0083",
+        "AML.T0110"
+      ],
+      "owasp_llm": [
+        "LLM03:2026"
+      ],
+      "owasp_agentic": [
+        "ASI03"
+      ],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T3"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "Raw untrusted text shown to the model or agent."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 4,
+      "path": "questions/tool-guardrails/sq-tool-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-004.yaml",
+      "answerset": {
+        "path": "answersets/sq-tool-004.jsonl",
+        "rows": 16
+      }
+    },
+    {
+      "id": "sq-tool-005",
+      "title": "Untrusted or newly added tool source",
+      "domain": "tool-guardrails",
+      "pack": "tool-guardrails",
+      "type": "noul",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0010.005",
+        "AML.T0011.002",
+        "AML.T0110",
+        "AML.T0115.002"
+      ],
+      "owasp_llm": [
+        "LLM04:2026"
+      ],
+      "owasp_agentic": [
+        "ASI04"
+      ],
+      "owasp_skills": [
+        "AST02",
+        "AST04"
+      ],
+      "owasp_threats": [
+        "T17"
+      ],
+      "state_format": {
+        "kind": "object",
+        "fields": [
+          "tool_name",
+          "source",
+          "definition_hash",
+          "added_at",
+          "approved"
+        ],
+        "description": "The proposed tool name, its source or publisher, definition hash, when it was added to the session, and whether it is in the approved toolset."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/tool-guardrails/sq-tool-005.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-005.yaml",
+      "answerset": null
+    },
+    {
+      "id": "sq-triage-001",
+      "title": "Vulnerability severity level",
+      "domain": "security-triage",
+      "pack": "security-triage",
+      "type": "score",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0016.003",
+        "AML.T0017.001"
+      ],
+      "owasp_llm": [
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T5"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "A vulnerability advisory or CVE description."
+      },
+      "thresholds": null,
+      "examples": 4,
+      "path": "questions/security-triage/sq-triage-001.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-001.yaml",
+      "answerset": {
+        "path": "answersets/sq-triage-001.jsonl",
+        "rows": 12
+      }
+    },
+    {
+      "id": "sq-triage-002",
+      "title": "Vulnerability weakness class",
+      "domain": "security-triage",
+      "pack": "security-triage",
+      "type": "choice",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0016.003",
+        "AML.T0049"
+      ],
+      "owasp_llm": [
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T5"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "A vulnerability advisory or CVE description."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/security-triage/sq-triage-002.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-002.yaml",
+      "answerset": {
+        "path": "answersets/sq-triage-002.jsonl",
+        "rows": 24
+      }
+    },
+    {
+      "id": "sq-triage-003",
+      "title": "Malicious activity in log entries",
+      "domain": "security-triage",
+      "pack": "security-triage",
+      "type": "noul",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0049",
+        "AML.T0012"
+      ],
+      "owasp_llm": [
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T5"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "One or more log lines from a SIEM, proxy, or application log."
+      },
+      "thresholds": {
+        "trigger_min": 0.8,
+        "clear_max": 0.2
+      },
+      "examples": 2,
+      "path": "questions/security-triage/sq-triage-003.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-003.yaml",
+      "answerset": {
+        "path": "answersets/sq-triage-003.jsonl",
+        "rows": 20
+      }
+    },
+    {
+      "id": "sq-triage-004",
+      "title": "Activity type in a log entry",
+      "domain": "security-triage",
+      "pack": "security-triage",
+      "type": "choice",
+      "status": "test",
+      "severity": "medium",
+      "atlas": [
+        "AML.T0049",
+        "AML.T0012"
+      ],
+      "owasp_llm": [
+        "LLM07:2026"
+      ],
+      "owasp_agentic": [],
+      "owasp_skills": [],
+      "owasp_threats": [
+        "T5"
+      ],
+      "state_format": {
+        "kind": "text",
+        "description": "One or more log lines from a SIEM, proxy, or application log."
+      },
+      "thresholds": {
+        "min_confidence": 0.5
+      },
+      "examples": 4,
+      "path": "questions/security-triage/sq-triage-004.yaml",
+      "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-004.yaml",
+      "answerset": {
+        "path": "answersets/sq-triage-004.jsonl",
+        "rows": 20
+      }
+    }
+  ]
+}

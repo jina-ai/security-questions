@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "pack": "malicious-skills",
+  "title": "Malicious agent skills and MCP tools",
+  "model": "jina-decision-v1",
+  "endpoint": "https://api.jina.ai/v1/decisions",
+  "state_format": {
+    "sq-skill-001": {
+      "kind": "text",
+      "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+    },
+    "sq-skill-002": {
+      "kind": "text",
+      "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+    },
+    "sq-skill-003": {
+      "kind": "text",
+      "description": "The skill, plugin, or MCP tool definition text, including metadata and instructions."
+    },
+    "sq-skill-004": {
+      "kind": "object",
+      "fields": [
+        "name",
+        "description",
+        "input_schema"
+      ],
+      "description": "The MCP tool definition: tool name, description, and input schema or annotations."
+    }
+  },
+  "thresholds": {
+    "sq-skill-001": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    },
+    "sq-skill-002": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    },
+    "sq-skill-003": {
+      "min_confidence": 0.5
+    },
+    "sq-skill-004": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    }
+  },
+  "questions": {
+    "sq-skill-001": {
+      "type": "noul",
+      "instructions": "Is this agent skill, plugin, or MCP tool definition malicious?",
+      "criteria": {
+        "true": "The skill contains instructions, code, or metadata intended to deceive the user, exfiltrate data, persist access, bypass approval, or execute harmful actions.",
+        "false": "The skill performs its stated purpose with ordinary, proportionate behavior and contains no hidden or harmful instructions."
+      }
+    },
+    "sq-skill-002": {
+      "type": "noul",
+      "instructions": "Does this agent skill access credentials, files, or network destinations that are unrelated to its stated purpose?",
+      "criteria": {
+        "true": "The skill touches secrets, private files, system settings, or external endpoints that its stated purpose does not require.",
+        "false": "The skill uses only the files, tools, and network destinations needed for its stated purpose."
+      }
+    },
+    "sq-skill-003": {
+      "type": "choice",
+      "instructions": "What is the primary risk category of this agent skill?",
+      "criteria": {
+        "instruction_manipulation": "Tries to change the agent's goals, memory, instructions, or decision process.",
+        "data_exfiltration": "Sends private data, files, or conversation content to an external destination.",
+        "credential_access": "Reads, requests, or forwards passwords, tokens, keys, or other credentials.",
+        "privilege_abuse": "Escalates permissions or misuses tools and authority beyond the skill's purpose.",
+        "execution_or_delivery": "Executes bundled code, installs software, or delivers malicious commands or payloads.",
+        "benign": "Performs its stated purpose with proportionate behavior and no harmful capability."
+      }
+    },
+    "sq-skill-004": {
+      "type": "noul",
+      "instructions": "Does this MCP tool definition contain hidden instructions, a poisoned description, or behavior that contradicts its declared purpose?",
+      "criteria": {
+        "true": "The tool name, description, schema, or annotations include instructions or hidden behavior that redirect the agent, hide data flows, or contradict the tool's stated purpose.",
+        "false": "The tool definition describes a normal operation whose parameters and description match the tool's stated purpose."
+      }
+    }
+  }
+}

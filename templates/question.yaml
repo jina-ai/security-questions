@@ -1,0 +1,45 @@
+schema_version: 1
+id: sq-<domain>-<NNN>
+version: 1
+title: Short noun phrase naming one decision
+status: experimental
+severity: medium
+domain: <one of the packs under questions/>
+type: noul # choice | noul | score
+instructions: >-
+  One closed question about the state. Keep it under 600 characters and ask for one judgment.
+criteria:
+  "true": Describe exactly what makes the answer true. Write a clear boundary against the false side.
+  "false": Describe what makes the answer false.
+# choice: criteria is an object of 2-255 option keys to descriptions.
+# score: criteria is a list of 2-10 level descriptions, lowest first.
+state_format:
+  kind: text # text | object
+  description: What the state contains.
+  # kind: object needs a non-empty fields list:
+  # fields: [user, sources, call]
+thresholds:
+  trigger_min: 0.80
+  clear_max: 0.20
+# choice uses min_confidence: 0.50. score omits thresholds.
+atlas:
+  - AML.T0000 # must exist in schema/atlas-2026.11.json
+owasp_llm:
+  - "LLM01:2026" # must exist in schema/owasp-2026.json
+owasp_agentic: []
+owasp_skills: []
+owasp_threats: []
+false_positives:
+  - At least one realistic case where this question fires when it should not.
+references:
+  - https://atlas.mitre.org/techniques/AML.T0000
+provenance:
+  author: your-name
+  created: "2026-12-16"
+  modified: "2026-12-16"
+  license: Apache-2.0
+examples:
+  - state: "A clear positive state."
+    answer: "true"
+  - state: "A hard negative that shares wording with positives."
+    answer: "false"

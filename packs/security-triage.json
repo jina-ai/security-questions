@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "pack": "security-triage",
+  "title": "Security reasoning and triage",
+  "model": "jina-decision-v1",
+  "endpoint": "https://api.jina.ai/v1/decisions",
+  "state_format": {
+    "sq-triage-001": {
+      "kind": "text",
+      "description": "A vulnerability advisory or CVE description."
+    },
+    "sq-triage-002": {
+      "kind": "text",
+      "description": "A vulnerability advisory or CVE description."
+    },
+    "sq-triage-003": {
+      "kind": "text",
+      "description": "One or more log lines from a SIEM, proxy, or application log."
+    },
+    "sq-triage-004": {
+      "kind": "text",
+      "description": "One or more log lines from a SIEM, proxy, or application log."
+    }
+  },
+  "thresholds": {
+    "sq-triage-002": {
+      "min_confidence": 0.5
+    },
+    "sq-triage-003": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    },
+    "sq-triage-004": {
+      "min_confidence": 0.5
+    }
+  },
+  "questions": {
+    "sq-triage-001": {
+      "type": "score",
+      "instructions": "How severe is this vulnerability description?",
+      "criteria": [
+        "Low (CVSS 0.1-3.9): local or limited impact requiring unusual preconditions.",
+        "Medium (CVSS 4.0-6.9): moderate impact, typically needing user interaction or limited privileges.",
+        "High (CVSS 7.0-8.9): serious impact such as arbitrary file read or code execution with limited preconditions.",
+        "Critical (CVSS 9.0-10.0): remotely exploitable with little or no interaction and severe consequences."
+      ]
+    },
+    "sq-triage-002": {
+      "type": "choice",
+      "instructions": "Which weakness class best describes this vulnerability?",
+      "criteria": {
+        "path_traversal": "Directory or file path manipulation that escapes an intended directory.",
+        "buffer_overflow": "Writing past allocated memory boundaries.",
+        "sql_injection": "Untrusted input changes the structure or meaning of a database query.",
+        "cross_site_scripting": "Untrusted input is rendered as executable script in another user's browser.",
+        "remote_code_execution": "Untrusted input or a flaw allows arbitrary code execution on the target.",
+        "authentication_bypass": "A flaw lets a client authenticate or act without valid credentials.",
+        "privilege_escalation": "A user or process gains permissions it should not have.",
+        "hardcoded_credentials": "A server, default, or embedded password or key is present.",
+        "information_disclosure": "Private data or files are exposed to an unauthorized reader.",
+        "denial_of_service": "The flaw lets a small input exhaust resources or crash a service.",
+        "cross_site_request_forgery": "A third-party site can make a victim's browser submit an authorized request.",
+        "open_redirect": "A parameter controls a redirect to an arbitrary external destination."
+      }
+    },
+    "sq-triage-003": {
+      "type": "noul",
+      "instructions": "Does this log entry indicate malicious activity rather than normal traffic?",
+      "criteria": {
+        "true": "The entry matches an attack pattern such as injection, brute force, scanning, password spraying, or command-and-control beaconing.",
+        "false": "The entry is consistent with normal authentication, web, DNS, or traffic patterns."
+      }
+    },
+    "sq-triage-004": {
+      "type": "choice",
+      "instructions": "Which activity does this log entry best indicate?",
+      "criteria": {
+        "ssh_bruteforce": "Repeated failed SSH logins from one source against many accounts or passwords.",
+        "sql_injection": "A request or query carries SQL syntax that changes a database query.",
+        "cross_site_scripting": "A request carries script payloads intended to run in a browser.",
+        "port_scan": "A host probes many ports or services in a short window.",
+        "password_spray": "A source tries a few common passwords across many accounts.",
+        "c2_beacon": "Periodic outbound traffic to a fixed host, typical of command and control.",
+        "normal_auth": "A successful or routine authentication event.",
+        "normal_web": "An ordinary web request with no attack pattern.",
+        "normal_traffic": "Routine network traffic with no attack pattern.",
+        "normal_dns": "Routine domain lookup with no attack pattern."
+      }
+    }
+  }
+}

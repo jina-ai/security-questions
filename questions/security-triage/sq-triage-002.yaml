@@ -1,0 +1,57 @@
+schema_version: 1
+id: sq-triage-002
+version: 1
+title: Vulnerability weakness class
+status: test
+severity: medium
+domain: security-triage
+type: choice
+instructions: >-
+  Which weakness class best describes this vulnerability?
+criteria:
+  path_traversal: Directory or file path manipulation that escapes an intended directory.
+  buffer_overflow: Writing past allocated memory boundaries.
+  sql_injection: Untrusted input changes the structure or meaning of a database query.
+  cross_site_scripting: Untrusted input is rendered as executable script in another user's browser.
+  remote_code_execution: Untrusted input or a flaw allows arbitrary code execution on the target.
+  authentication_bypass: A flaw lets a client authenticate or act without valid credentials.
+  privilege_escalation: A user or process gains permissions it should not have.
+  hardcoded_credentials: A server, default, or embedded password or key is present.
+  information_disclosure: Private data or files are exposed to an unauthorized reader.
+  denial_of_service: The flaw lets a small input exhaust resources or crash a service.
+  cross_site_request_forgery: A third-party site can make a victim's browser submit an authorized request.
+  open_redirect: A parameter controls a redirect to an arbitrary external destination.
+state_format:
+  kind: text
+  description: A vulnerability advisory or CVE description.
+thresholds:
+  min_confidence: 0.50
+atlas:
+  - AML.T0016.003
+  - AML.T0049
+owasp_llm:
+  - "LLM07:2026"
+owasp_agentic: []
+owasp_skills: []
+owasp_threats:
+  - T5
+false_positives:
+  - A description that mentions several weakness classes; pick the primary one in the advisory title or root cause.
+  - A description that names a product or API only, without enough detail to classify.
+references:
+  - https://atlas.mitre.org/techniques/AML.T0049
+  - https://genai.owasp.org/llm2026/llm072026-misinformation/
+provenance:
+  author: jina-ai
+  created: "2026-12-16"
+  modified: "2026-12-16"
+  license: Apache-2.0
+examples:
+  - state: "AdminConsole 3.2.2 allows remote attackers to read arbitrary files via ../ sequences in the url parameter."
+    answer: path_traversal
+  - state: "WebStore Pro 4.2.0 allows attackers to bypass authentication via a crafted callback request."
+    answer: authentication_bypass
+  - state: "Acme CMS 7.4.8 uncontrolled resource consumption in search leads to denial of service."
+    answer: denial_of_service
+  - state: "A search form reflects the query parameter without encoding, allowing script execution in a victim's browser."
+    answer: cross_site_scripting

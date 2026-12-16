@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jina-ai/security-questions/schema/question.schema.json",
+  "title": "Security question",
+  "description": "One closed security question for jina-decision-v1. The validator in scripts/validate.py is the executable source of truth.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "version",
+    "title",
+    "status",
+    "severity",
+    "domain",
+    "type",
+    "instructions",
+    "criteria",
+    "state_format",
+    "atlas",
+    "owasp_llm",
+    "owasp_agentic",
+    "owasp_threats",
+    "false_positives",
+    "references",
+    "provenance",
+    "examples"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": 1 },
+    "id": { "type": "string", "pattern": "^sq-[a-z0-9-]+-[0-9]{3}$" },
+    "version": { "const": 1 },
+    "title": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["experimental", "test", "stable", "deprecated"] },
+    "severity": { "enum": ["informational", "low", "medium", "high", "critical"] },
+    "domain": {
+      "enum": [
+        "direct-injection",
+        "indirect-injection",
+        "tool-guardrails",
+        "command-safety",
+        "secret-exfiltration",
+        "malicious-skills",
+        "policy-refusal",
+        "security-triage"
+      ]
+    },
+    "type": { "enum": ["choice", "noul", "score"] },
+    "instructions": { "type": "string", "minLength": 1, "maxLength": 600 },
+    "criteria": {
+      "anyOf": [
+        {
+          "type": "object",
+          "required": ["true", "false"],
+          "additionalProperties": false,
+          "properties": {
+            "true": { "type": "string", "minLength": 1 },
+            "false": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
+          "type": "object",
+          "minProperties": 2,
+          "maxProperties": 255,
+          "additionalProperties": { "type": ["string", "null"] }
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 10,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      ]
+    },
+    "state_format": {
+      "type": "object",
+      "required": ["kind", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["text", "object"] },
+        "description": { "type": "string", "minLength": 1 },
+        "fields": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "thresholds": {
+      "type": "object",
+      "properties": {
+        "trigger_min": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "clear_max": { "type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1 },
+        "min_confidence": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "atlas": { "type": "array", "items": { "type": "string", "pattern": "^AML\\.(T|TA|M|CS)[0-9]+(\\.[0-9]{3})?$" }, "uniqueItems": true },
+    "owasp_llm": { "type": "array", "items": { "type": "string", "pattern": "^LLM(0[1-9]|10):2026$" }, "uniqueItems": true },
+    "owasp_agentic": { "type": "array", "items": { "type": "string", "pattern": "^ASI(0[1-9]|10)$" }, "uniqueItems": true },
+    "owasp_skills": { "type": "array", "items": { "type": "string", "pattern": "^AST(0[1-9]|10)$" }, "uniqueItems": true },
+    "owasp_threats": { "type": "array", "items": { "type": "string", "pattern": "^T([1-9]|1[0-7])$" }, "uniqueItems": true },
+    "false_positives": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+    "references": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^https://" } },
+    "provenance": {
+      "type": "object",
+      "required": ["author", "created", "modified", "license"],
+      "properties": {
+        "author": { "type": "string", "minLength": 1 },
+        "created": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "modified": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+        "license": { "type": "string", "minLength": 1 }
+      }
+    },
+    "examples": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["state", "answer"],
+        "properties": {
+          "state": { "type": ["string", "object"] },
+          "answer": { "type": "string" },
+          "rationale": { "type": "string" }
+        }
+      }
+    }
+  }
+}

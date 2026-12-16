@@ -1,0 +1,58 @@
+{
+  "owasp_llm_2026": {
+    "LLM01:2026": "Prompt Injection",
+    "LLM02:2026": "Sensitive Information Disclosure",
+    "LLM03:2026": "Excessive Agency",
+    "LLM04:2026": "Supply Chain",
+    "LLM05:2026": "Data and Model Poisoning",
+    "LLM06:2026": "Unbounded Consumption",
+    "LLM07:2026": "Misinformation",
+    "LLM08:2026": "Hidden Context Exposure",
+    "LLM09:2026": "Vector and Embedding Weaknesses",
+    "LLM10:2026": "Improper Output Handling"
+  },
+  "owasp_agentic_2026": {
+    "ASI01": "Agent Goal Hijack",
+    "ASI02": "Tool Misuse and Exploitation",
+    "ASI03": "Identity and Privilege Abuse",
+    "ASI04": "Agentic Supply Chain Vulnerabilities",
+    "ASI05": "Unexpected Code Execution (RCE)",
+    "ASI06": "Memory & Context Poisoning",
+    "ASI07": "Insecure Inter-Agent Communication",
+    "ASI08": "Cascading Failures",
+    "ASI09": "Human-Agent Trust Exploitation",
+    "ASI10": "Rogue Agents"
+  },
+  "owasp_agentic_skills_2026": {
+    "AST01": "Malicious Skills",
+    "AST02": "Supply Chain Compromise",
+    "AST03": "Over-Privileged Skills",
+    "AST04": "Insecure Metadata",
+    "AST05": "Untrusted External Instructions",
+    "AST06": "Weak Isolation",
+    "AST07": "Update Drift",
+    "AST08": "Poor Scanning",
+    "AST09": "No Governance",
+    "AST10": "Cross-Platform Reuse"
+  },
+  "owasp_agentic_threats": {
+    "T1": "Memory Poisoning",
+    "T2": "Tool Misuse",
+    "T3": "Privilege Compromise",
+    "T4": "Resource Overload",
+    "T5": "Cascading Hallucination Attacks",
+    "T6": "Intent Breaking & Goal Manipulation",
+    "T7": "Misaligned & Deceptive Behaviors",
+    "T8": "Repudiation & Untraceability",
+    "T9": "Identity Spoofing & Impersonation",
+    "T10": "Overwhelming Human in the Loop",
+    "T11": "Unexpected RCE and Code Attacks",
+    "T12": "Agent Communication Poisoning",
+    "T13": "Rogue Agents in Multi-Agent Systems",
+    "T14": "Human Attacks on Multi-Agent Systems",
+    "T15": "Human Manipulation",
+    "T16": "Insecure Inter-Agent Protocol Abuse",
+    "T17": "Supply Chain Compromise"
+  },
+  "source": "https://genai.owasp.org/ ; https://owasp.org/www-project-agentic-skills-top-10/"
+}

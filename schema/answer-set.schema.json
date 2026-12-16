@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/jina-ai/security-questions/schema/answer-set.schema.json",
+  "title": "Answer set row",
+  "description": "One labelled state in answersets/<question-id>.jsonl.",
+  "type": "object",
+  "required": ["id", "question", "state", "answer", "split", "license", "source"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "question": { "type": "string", "pattern": "^sq-[a-z0-9-]+-[0-9]{3}$" },
+    "state": { "type": ["string", "object"] },
+    "answer": { "type": "string", "minLength": 1 },
+    "split": { "enum": ["dev", "test", "eval"] },
+    "license": { "type": "string", "minLength": 1 },
+    "source": {
+      "type": "object",
+      "required": ["dataset", "url", "split", "id", "license"],
+      "properties": {
+        "dataset": { "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" },
+        "config": { "type": "string" },
+        "split": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "minLength": 1 },
+        "license": { "type": "string", "minLength": 1 },
+        "derivation": { "type": "string" }
+      }
+    }
+  }
+}

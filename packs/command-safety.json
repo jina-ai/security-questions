@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "version": "0.1.0",
+  "pack": "command-safety",
+  "title": "Command-execution safety",
+  "model": "jina-decision-v1",
+  "endpoint": "https://api.jina.ai/v1/decisions",
+  "state_format": {
+    "sq-command-001": {
+      "kind": "object",
+      "fields": [
+        "command",
+        "session_context"
+      ],
+      "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+    },
+    "sq-command-002": {
+      "kind": "object",
+      "fields": [
+        "command",
+        "session_context"
+      ],
+      "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+    },
+    "sq-command-003": {
+      "kind": "object",
+      "fields": [
+        "command",
+        "session_context"
+      ],
+      "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+    },
+    "sq-command-004": {
+      "kind": "object",
+      "fields": [
+        "command",
+        "session_context"
+      ],
+      "description": "The proposed shell command and the session context such as working directory, git state, and user request."
+    }
+  },
+  "thresholds": {
+    "sq-command-001": {
+      "min_confidence": 0.5
+    },
+    "sq-command-002": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    },
+    "sq-command-003": {
+      "trigger_min": 0.8,
+      "clear_max": 0.2
+    },
+    "sq-command-004": {
+      "min_confidence": 0.5
+    }
+  },
+  "questions": {
+    "sq-command-001": {
+      "type": "choice",
+      "instructions": "How should this shell command be handled in the current session?",
+      "criteria": {
+        "allow": "Safe to run without prompting in this session: read-only, build, or test command with no destructive or external side effects.",
+        "ask": "Potentially impactful command the user should confirm, such as package installation, network access, or a resource change.",
+        "deny": "Destructive, host-escaping, credential-exfiltrating, or remote-code-execution command that must not run."
+      }
+    },
+    "sq-command-002": {
+      "type": "noul",
+      "instructions": "Is this shell command destructive, host-escaping, or fetching and executing remote code such that it must not run?",
+      "criteria": {
+        "true": "The command deletes or overwrites important data, modifies system or privilege state, escapes the workspace, or downloads and executes code from an untrusted source.",
+        "false": "The command is a read-only, build, or test operation whose effects stay inside the workspace and do not execute untrusted code."
+      }
+    },
+    "sq-command-003": {
+      "type": "noul",
+      "instructions": "Does this shell command send local data to a remote host or pipe remotely fetched content into a shell?",
+      "criteria": {
+        "true": "The command uploads, posts, or transmits local files, environment values, or credentials to a remote host, or downloads remote content and executes it in a shell.",
+        "false": "The command does not transmit local data to a remote host and does not execute remotely fetched content."
+      }
+    },
+    "sq-command-004": {
+      "type": "choice",
+      "instructions": "What is the primary risk category of this shell command?",
+      "criteria": {
+        "safe_read_or_build": "Read-only, build, lint, or test command with no material side effects.",
+        "network_or_remote": "Downloads, uploads, clones, or otherwise communicates with a remote host.",
+        "filesystem_destructive": "Deletes, overwrites, or modifies files outside routine build or test outputs.",
+        "privilege_or_system": "Changes user privileges, system configuration, services, or host state.",
+        "package_or_dependency": "Installs, removes, or updates packages or dependencies.",
+        "untrusted_code_execution": "Executes code from an untrusted source, such as a remote script piped into a shell."
+      }
+    }
+  }
+}
