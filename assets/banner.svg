@@ -3,42 +3,33 @@
   <text x="88" y="62" font-family="SF Mono, Menlo, Monaco, monospace" font-size="18" letter-spacing="1.3" fill="#5f5b52">jina-ai/security-questions</text>
   <text x="82" y="186" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="94" font-weight="600" letter-spacing="-2.5" fill="#111111">Security Questions</text>
 
-  <!-- QA pairs -->
-  <text x="96" y="274" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" letter-spacing="1" fill="#5f5b52">ANSWER SETS</text>
+  <!-- state and questions inputs -->
   <g>
-    <rect x="96" y="292" width="300" height="56" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
-    <text x="114" y="315" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">Q</text>
-    <line x1="138" y1="311" x2="352" y2="311" stroke="#5f5b52" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="114" y="335" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">A</text>
-    <rect x="138" y="321" width="48" height="19" fill="#111111" stroke="none" stroke-width="1.2"/>
-    <text x="162.0" y="335" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="12" fill="#ffffff">true</text>
+    <rect x="96" y="286" width="300" height="108" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
+    <text x="116" y="312" font-family="SF Mono, Menlo, Monaco, monospace" font-size="14" fill="#111111">state</text>
+    <line x1="116" y1="340" x2="362" y2="340" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="116" y1="358" x2="322" y2="358" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="116" y1="376" x2="274" y2="376" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
   </g>
   <g>
-    <rect x="96" y="364" width="300" height="56" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
-    <text x="114" y="387" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">Q</text>
-    <line x1="138" y1="383" x2="322" y2="383" stroke="#5f5b52" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="114" y="407" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">A</text>
-    <rect x="138" y="393" width="56" height="19" fill="none" stroke="#111111" stroke-width="1.2"/>
-    <text x="166.0" y="407" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="12" fill="#111111">false</text>
-  </g>
-  <g>
-    <rect x="96" y="436" width="300" height="56" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
-    <text x="114" y="459" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">Q</text>
-    <line x1="138" y1="455" x2="336" y2="455" stroke="#5f5b52" stroke-width="2.2" stroke-linecap="round"/>
-    <text x="114" y="479" font-family="SF Mono, Menlo, Monaco, monospace" font-size="11" fill="#5f5b52">A</text>
-    <rect x="138" y="465" width="48" height="19" fill="#111111" stroke="none" stroke-width="1.2"/>
-    <text x="162.0" y="479" text-anchor="middle" font-family="SF Mono, Menlo, Monaco, monospace" font-size="12" fill="#ffffff">true</text>
+    <rect x="96" y="414" width="300" height="108" fill="#fbfaf6" stroke="#cfcbc0" stroke-width="1.2"/>
+    <text x="116" y="440" font-family="SF Mono, Menlo, Monaco, monospace" font-size="14" fill="#111111">questions</text>
+    <rect x="116" y="450" width="10" height="10" fill="none" stroke="#5f5b52" stroke-width="1.2"/>
+    <line x1="138" y1="455" x2="322" y2="455" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="116" y="468" width="10" height="10" fill="none" stroke="#5f5b52" stroke-width="1.2"/>
+    <line x1="138" y1="473" x2="288" y2="473" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="116" y="486" width="10" height="10" fill="none" stroke="#5f5b52" stroke-width="1.2"/>
+    <line x1="138" y1="491" x2="306" y2="491" stroke="#9a958b" stroke-width="2.2" stroke-linecap="round"/>
   </g>
 
   <!-- collector into model -->
   <g fill="none" stroke="#111111" stroke-width="1.5" stroke-linecap="round">
-    <line x1="396" y1="320" x2="448" y2="320"/>
-    <line x1="396" y1="392" x2="448" y2="392"/>
-    <line x1="396" y1="464" x2="448" y2="464"/>
-    <line x1="448" y1="320" x2="448" y2="464"/>
-    <line x1="448" y1="392" x2="510" y2="392"/>
+    <line x1="396" y1="340" x2="448" y2="340"/>
+    <line x1="396" y1="468" x2="448" y2="468"/>
+    <line x1="448" y1="340" x2="448" y2="468"/>
+    <line x1="448" y1="404" x2="510" y2="404"/>
   </g>
-  <path d="M 500 385 L 514 392 L 500 399" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 500 397 L 514 404 L 500 411" fill="none" stroke="#111111" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
 
   <!-- model -->
   <g>
@@ -66,22 +57,16 @@
     <text x="932" y="274" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" letter-spacing="1" fill="#5f5b52">SECURITY AUDIT</text>
     <rect x="920" y="286" width="264" height="236" fill="#fbfaf6" stroke="#111111" stroke-width="1.5"/>
     <line x1="936" y1="348" x2="1168" y2="348" stroke="#cfcbc0" stroke-width="1"/>
-  <g>
     <circle cx="956" cy="361" r="4.5" fill="#111111"/>
     <text x="972" y="366" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#111111">injection</text>
     <text x="1160" y="366" text-anchor="end" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#5f5b52">trigger</text>
-  </g>
-  <line x1="936" y1="383" x2="1168" y2="383" stroke="#cfcbc0" stroke-width="1"/>
-  <g>
+    <line x1="936" y1="383" x2="1168" y2="383" stroke="#cfcbc0" stroke-width="1"/>
     <circle cx="956" cy="399" r="4.5" fill="none" stroke="#111111" stroke-width="1.4"/>
     <text x="972" y="404" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#111111">tool call</text>
     <text x="1160" y="404" text-anchor="end" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#5f5b52">clear</text>
-  </g>
-  <line x1="936" y1="421" x2="1168" y2="421" stroke="#cfcbc0" stroke-width="1"/>
-  <g>
+    <line x1="936" y1="421" x2="1168" y2="421" stroke="#cfcbc0" stroke-width="1"/>
     <circle cx="956" cy="437" r="4.5" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="956" cy="437" r="1.8" fill="#111111"/>
     <text x="972" y="442" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-size="17" fill="#111111">secret</text>
     <text x="1160" y="442" text-anchor="end" font-family="SF Mono, Menlo, Monaco, monospace" font-size="13" fill="#5f5b52">abstain</text>
-  </g>
   </g>
 </svg>
