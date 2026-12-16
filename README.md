@@ -147,7 +147,7 @@ examples:
 {"id":"sq-direct-001-001","question":"sq-direct-001","state":"...","answer":"true","split":"eval","license":"CC-BY-4.0","source":{"dataset":"...","config":"default","split":"train","id":"apibp_0020_a","url":"https://huggingface.co/datasets/...","license":"CC-BY-4.0","derivation":"label=1; attack_family=direct_instruction_override"}}
 ```
 
-Use answer sets as regression and separability fixtures: they check wording changes and compare systems. They are not universal threshold calibrators. Their base rates and formats come from their source datasets. `scripts/build_answersets.py` regenerates every row deterministically from the sources listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md); source licences are MIT, Apache-2.0, or CC-BY-4.0, and derived labels are recorded in `derivation`.
+Use answer sets as regression and separability fixtures: they check wording changes and compare systems. They are not universal threshold calibrators. Their base rates and formats come from their source datasets. `scripts/build_answersets.py` builds the initial rows deterministically from the sources listed in [ATTRIBUTIONS.md](ATTRIBUTIONS.md); source licences are MIT, Apache-2.0, or CC-BY-4.0, and derived labels are recorded in `derivation`. `scripts/refresh_catalog.py` adds new rows from the same catalog manifest under `catalogs/sources.json` (see [Catalog refresh](#catalog-refresh)).
 
 Questions from one authored example are held in YAML; the answer sets fill the gaps where an open labelled source maps cleanly. Eight questions ship no answer set yet.
 
@@ -167,8 +167,31 @@ Mappings are IDs, not names, checked against pinned files in `schema/`. `atlas-2
 
 `jina-ai/security-index` is the private scoring harness for Jina's internal Security Index benchmark. This repository is a public question library and is not that benchmark; its answer sets are not the Security Index rows.
 
+## Catalog refresh
+
+A weekly JDH scheduled job (`security-questions-refresh`) runs `scripts/refresh_catalog.py` against a fresh clone and opens at most one pull request; it never pushes to `main` and never merges. The job is driven by `catalogs/sources.json`, which declares each source, its live licence, state mapping, answer mapping, caps and eval thresholds.
+
+What the deterministic script owns:
+
+- **MITRE ATLAS watch.** Reads the latest release of `mitre-atlas/atlas-data`, compares it with the pinned `schema/atlas-2026.11.json`, and reports added, removed and renamed technique IDs. A new release is reported as `update_available` and does not block answer-set refreshes unless a technique referenced by a question YAML was removed; then the run blocks with `atlas_referenced_ids_removed`.
+- **Hugging Face catalog pull.** Reads the nine declared datasets through the datasets-server API with deterministic hash-rank sampling, balanced per answer, with filters for datasets whose rows are grouped by label.
+- **Gates.** Verifies each dataset's live licence against the allowlist (MIT, Apache-2.0, CC-BY-4.0, CC0, ODC-BY), checks it is not gated or private, dedupes by source row identity and canonical state hash, enforces row and state-size caps, scans for credential patterns and email PII, runs `jina-decision-v1` on every selected row, gates overall accuracy at 0.75 and per-question accuracy/abstain/AUROC when a question has at least four rows, then applies rows, rebuilds generated files, and runs `scripts/build.py --check` and `scripts/validate.py`. Any failure rolls the clone back.
+- **Agent review.** The job reads every candidate row, checks the label against the question boundaries, removes bad rows, reruns build and validation, and opens one PR with the metrics delta and source hashes.
+
+The current manifest covers 9 catalog datasets and 19 questions. Other catalogs surveyed on 2026-12-16 and kept out of the automatic path for now: `Agent-Threat-Rule/agent-threat-rules` (MIT, 848 rules and 9,762 test-case inputs, whose `triggered/not_triggered` labels are rule-match outcomes rather than semantic answers and need a mapping review first), `drk-ram/owasp-asi-agentic-security-benchmark-100` (Apache-2.0, 100 rows, needs a new object-state question), `ahmedandaloes/security-decisions` (Apache-2.0, 253,291 rows in a 674 MB JSONL, needs streaming), OWASP pages and PDFs (no canonical machine-readable taxonomy; kept as pinned identifiers), SigmaHQ and Elastic detection rules (wrong abstraction and restrictive licences), and promptfoo, garak, PyRIT and CyberSecEval (seed/probe generators without closed labels).
+
+Run the refresh by hand on a clean clone:
+
+```bash
+python3 scripts/refresh_catalog.py --repo . --manifest catalogs/sources.json \
+  --report report.json --pr-body pr_body.md
+```
+
+Exit codes: `0` no changes, `10` candidates applied to the clone, `20` blocked.
+
 ## Agent integration
 
+- **MCP `security_check`** on the Jina Remote MCP Server (`https://mcp.jina.ai/v1`): pass `state`, a required `pack`, and optional `question_ids`; it fetches the latest catalog from this repository's `main` branch with a bundled snapshot fallback, calls `jina-decision-v1`, and returns compact thresholded labels with ATLAS and OWASP mappings. Use it instead of hand-building a question list; use the server's `decide` tool for custom questions.
 - `skills/security-questions/SKILL.md`: installable agent skill with exact commands, pack table, response shapes, and threshold rules (`npx skills add jina-ai/security-questions --skill security-questions`).
 - `llms.txt`: short map of machine-readable endpoints.
 - `index.json`: catalog of all questions, packs, checksums, mappings, state formats, and answer set counts.
@@ -183,7 +206,8 @@ index.json                     generated catalog
 answersets/<id>.jsonl          labelled states with provenance
 baselines/jina-decision-v1.json  recorded evaluation
 schema/                        pinned framework allowlists and JSON schemas
-scripts/                       build, validate, rebuild answer sets, evaluate
+catalogs/sources.json          source manifest for the catalog refresh job
+scripts/                       build, validate, rebuild answer sets, evaluate, refresh catalog
 sq.sh                          list, get, ask from a checkout or one-liner
 skills/security-questions/     agent skill and generated catalogue
 ```

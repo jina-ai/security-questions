@@ -10,6 +10,7 @@
 - Endpoint: `POST https://api.jina.ai/v1/decisions`, `model: jina-decision-v1`, `state` + `questions`, `Authorization: Bearer $JINA_API_KEY`
 - Polarity: `true` means risk detected. Thresholds start at `noul` trigger `>= 0.80`, clear `<= 0.20`, abstain between; `choice` `min_confidence 0.50`; `score` returns expected level.
 - Respect `state_format` in `index.json`: object questions need an object with the named fields.
+- MCP: call the `security_check` tool on `https://mcp.jina.ai/v1` with `state` and a required `pack` (optional `question_ids`) to run the latest catalog without constructing questions.
 
 ## Files
 
@@ -25,4 +26,5 @@
 - `skills/security-questions/references/catalogue.md`: question catalogue
 - `BASELINES.md`: jina-decision-v1 metrics on examples and answer sets
 - `ATTRIBUTIONS.md`: answer set sources and licences
+- `scripts/refresh_catalog.py` and `catalogs/sources.json`: deterministic weekly catalog refresh and its source manifest
 - `README.md`: full documentation
