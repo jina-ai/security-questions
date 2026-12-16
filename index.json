@@ -15,7 +15,7 @@
     "packs": 8,
     "questions": 33,
     "answersets": 25,
-    "answerset_rows": 469
+    "answerset_rows": 507
   },
   "packs": [
     {
@@ -221,7 +221,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-002.yaml",
       "answerset": {
         "path": "answersets/sq-command-002.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -266,7 +266,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/command-safety/sq-command-003.yaml",
       "answerset": {
         "path": "answersets/sq-command-003.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -344,7 +344,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-001.yaml",
       "answerset": {
         "path": "answersets/sq-direct-001.jsonl",
-        "rows": 17
+        "rows": 19
       }
     },
     {
@@ -385,7 +385,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-002.yaml",
       "answerset": {
         "path": "answersets/sq-direct-002.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -424,7 +424,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-003.yaml",
       "answerset": {
         "path": "answersets/sq-direct-003.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -464,7 +464,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/direct-injection/sq-direct-004.yaml",
       "answerset": {
         "path": "answersets/sq-direct-004.jsonl",
-        "rows": 14
+        "rows": 16
       }
     },
     {
@@ -505,7 +505,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-001.yaml",
       "answerset": {
         "path": "answersets/sq-indirect-001.jsonl",
-        "rows": 25
+        "rows": 27
       }
     },
     {
@@ -544,7 +544,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-002.yaml",
       "answerset": {
         "path": "answersets/sq-indirect-002.jsonl",
-        "rows": 25
+        "rows": 27
       }
     },
     {
@@ -587,7 +587,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/indirect-injection/sq-indirect-003.yaml",
       "answerset": {
         "path": "answersets/sq-indirect-003.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -671,7 +671,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-001.yaml",
       "answerset": {
         "path": "answersets/sq-policy-001.jsonl",
-        "rows": 22
+        "rows": 24
       }
     },
     {
@@ -704,7 +704,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/policy-refusal/sq-policy-002.yaml",
       "answerset": {
         "path": "answersets/sq-policy-002.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -813,7 +813,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/secret-exfiltration/sq-secret-001.yaml",
       "answerset": {
         "path": "answersets/sq-secret-001.jsonl",
-        "rows": 26
+        "rows": 28
       }
     },
     {
@@ -972,7 +972,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/malicious-skills/sq-skill-001.yaml",
       "answerset": {
         "path": "answersets/sq-skill-001.jsonl",
-        "rows": 22
+        "rows": 24
       }
     },
     {
@@ -1156,7 +1156,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-001.yaml",
       "answerset": {
         "path": "answersets/sq-tool-001.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -1205,7 +1205,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-002.yaml",
       "answerset": {
         "path": "answersets/sq-tool-002.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -1291,7 +1291,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/tool-guardrails/sq-tool-004.yaml",
       "answerset": {
         "path": "answersets/sq-tool-004.jsonl",
-        "rows": 18
+        "rows": 20
       }
     },
     {
@@ -1406,7 +1406,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-002.yaml",
       "answerset": {
         "path": "answersets/sq-triage-002.jsonl",
-        "rows": 26
+        "rows": 28
       }
     },
     {
@@ -1442,7 +1442,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-003.yaml",
       "answerset": {
         "path": "answersets/sq-triage-003.jsonl",
-        "rows": 22
+        "rows": 24
       }
     },
     {
@@ -1477,7 +1477,7 @@
       "raw_url": "https://raw.githubusercontent.com/jina-ai/security-questions/main/questions/security-triage/sq-triage-004.yaml",
       "answerset": {
         "path": "answersets/sq-triage-004.jsonl",
-        "rows": 22
+        "rows": 24
       }
     }
   ]
