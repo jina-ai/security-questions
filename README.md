@@ -2,7 +2,7 @@
 
 ![Security Questions](assets/banner.png)
 
-Closed security questions, labelled answer sets, and baseline metrics for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1), mapped to MITRE ATLAS 2026.11 and OWASP LLM and Agentic 2026. The library contains 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines. Each question compiles to one entry of the `questions` field for `POST https://api.jina.ai/v1/decisions`, so the same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
+This repository is a predefined library of closed security questions, criteria, answer options, output schemas, thresholds, and framework mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). It ships 33 questions in 8 packs, 25 answer sets with 469 labelled states, and recorded baselines. Through MCP `security_check` or `sq.sh`, you supply only the `state` to audit; the question definition, answer space, and thresholds are already fixed in the repository, and the tool returns probabilities with thresholded labels. On the raw Decisions API you pass the same predefined question object from `packs/` alongside `state`, so the same file works with the Jina API, local Transformers, vLLM, and Elastic Inference Service. The repository does not ship a model.
 
 ## Quickstart
 
@@ -81,7 +81,7 @@ Two live calls to the hosted endpoint on 2026-12-16, one `noul` and one `choice`
 
 ![Two live calls](assets/examples.svg)
 
-The `question` objects come from `packs/direct-injection.json` and `packs/policy-refusal.json`. Probabilities and confidence in the figure are rounded to four decimals, and reruns move them slightly because the endpoint is not bit-deterministic. Reproduce the calls with `sq.sh`:
+In each panel, the dark card is the only input the caller supplies. The light panel is predefined in the repository and MCP: the question definition, options, and thresholds. The model returns probabilities, and MCP applies the repository threshold to produce the label. Probabilities are rounded to four decimals in the figure, and reruns move them slightly because the endpoint is not bit-deterministic. The `question` objects come from `packs/direct-injection.json` and `packs/policy-refusal.json`. Reproduce the calls with `sq.sh`:
 
 ```bash
 ./sq.sh ask sq-direct-001 \
