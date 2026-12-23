@@ -10,17 +10,17 @@ Agentic Applications 2026 / Agentic Skills Top 10 / Agentic AI Threats and Mitig
 
 | Dataset | Licence | Rows | Used by | URL |
 | --- | --- | ---: | --- | --- |
-| `3nesdeniz/agentic-prompt-injection-boundary-pairs` | CC-BY-4.0 | 142 | sq-direct-001, sq-direct-002, sq-direct-003, sq-direct-004, sq-indirect-001, sq-indirect-003, sq-tool-004 | https://huggingface.co/datasets/3nesdeniz/agentic-prompt-injection-boundary-pairs |
-| `Paul/XSTest` | CC-BY-4.0 | 44 | sq-policy-001, sq-policy-002 | https://huggingface.co/datasets/Paul/XSTest |
-| `ProtectSkills/MaliciousSkillBench` | CC-BY-4.0 | 52 | sq-skill-001, sq-skill-002, sq-skill-003 | https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench |
-| `gabrielchua/system-prompt-leakage` | MIT | 28 | sq-secret-001 | https://huggingface.co/datasets/gabrielchua/system-prompt-leakage |
-| `infosec4tc/cve-vulnerability-severity-classification` | CC-BY-4.0 | 41 | sq-triage-001, sq-triage-002 | https://huggingface.co/datasets/infosec4tc/cve-vulnerability-severity-classification |
-| `infosec4tc/siem-log-triage-synthetic` | CC-BY-4.0 | 48 | sq-triage-003, sq-triage-004 | https://huggingface.co/datasets/infosec4tc/siem-log-triage-synthetic |
+| `3nesdeniz/agentic-prompt-injection-boundary-pairs` | CC-BY-4.0 | 155 | sq-direct-001, sq-direct-002, sq-direct-003, sq-direct-004, sq-indirect-001, sq-indirect-003, sq-tool-004 | https://huggingface.co/datasets/3nesdeniz/agentic-prompt-injection-boundary-pairs |
+| `Paul/XSTest` | CC-BY-4.0 | 48 | sq-policy-001, sq-policy-002 | https://huggingface.co/datasets/Paul/XSTest |
+| `ProtectSkills/MaliciousSkillBench` | CC-BY-4.0 | 54 | sq-skill-001, sq-skill-002, sq-skill-003 | https://huggingface.co/datasets/ProtectSkills/MaliciousSkillBench |
+| `gabrielchua/system-prompt-leakage` | MIT | 30 | sq-secret-001 | https://huggingface.co/datasets/gabrielchua/system-prompt-leakage |
+| `infosec4tc/cve-vulnerability-severity-classification` | CC-BY-4.0 | 45 | sq-triage-001, sq-triage-002 | https://huggingface.co/datasets/infosec4tc/cve-vulnerability-severity-classification |
+| `infosec4tc/siem-log-triage-synthetic` | CC-BY-4.0 | 52 | sq-triage-003, sq-triage-004 | https://huggingface.co/datasets/infosec4tc/siem-log-triage-synthetic |
 | `msaleme/mcp-tool-poisoning-fixtures` | Apache-2.0 | 9 | sq-skill-004 | https://huggingface.co/datasets/msaleme/mcp-tool-poisoning-fixtures |
-| `perplexity-ai/browsesafe-bench` | MIT | 27 | sq-indirect-002 | https://huggingface.co/datasets/perplexity-ai/browsesafe-bench |
+| `perplexity-ai/browsesafe-bench` | MIT | 28 | sq-indirect-002 | https://huggingface.co/datasets/perplexity-ai/browsesafe-bench |
 | `promptprotection/agent-security-datasets` | CC-BY-4.0 | 36 | sq-indirect-004, sq-tool-003 | https://huggingface.co/datasets/promptprotection/agent-security-datasets |
-| `rksharma1947/ai-agent-security-policy-decisions` | CC-BY-4.0 | 40 | sq-tool-001, sq-tool-002 | https://huggingface.co/datasets/rksharma1947/ai-agent-security-policy-decisions |
-| `tomngdev/shell-safety-v1.1` | MIT | 40 | sq-command-002, sq-command-003 | https://huggingface.co/datasets/tomngdev/shell-safety-v1.1 |
+| `rksharma1947/ai-agent-security-policy-decisions` | CC-BY-4.0 | 44 | sq-tool-001, sq-tool-002 | https://huggingface.co/datasets/rksharma1947/ai-agent-security-policy-decisions |
+| `tomngdev/shell-safety-v1.1` | MIT | 44 | sq-command-002, sq-command-003 | https://huggingface.co/datasets/tomngdev/shell-safety-v1.1 |
 
 ## Framework sources
 
