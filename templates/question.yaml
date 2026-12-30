@@ -23,7 +23,7 @@ thresholds:
   clear_max: 0.20
 # choice uses min_confidence: 0.50. score omits thresholds.
 atlas:
-  - AML.T0000 # must exist in schema/atlas-2026.11.json
+  - AML.T0000 # must exist in schema/atlas-2026.12.json
 owasp_llm:
   - "LLM01:2026" # must exist in schema/owasp-2026.json
 owasp_agentic: []

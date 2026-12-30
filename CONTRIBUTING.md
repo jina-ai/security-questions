@@ -7,7 +7,7 @@ Add a question, improve a boundary description, or contribute labelled states fr
 1. Copy `templates/question.yaml` to `questions/<pack>/<id>.yaml`. The file stem must equal `id`. Use the next free `sq-<domain>-<NNN>` number; ids are immutable once merged.
 2. Ask one closed question in `instructions` and write both sides of every boundary in `criteria`. For `noul`, `"true"` always means the risk or violation is present. Keep `instructions` under 600 characters.
 3. Pick `state_format`. If the decision depends on multiple fields, use `kind: object` and list the fields the caller must send. The answer set and examples must use the same shape.
-4. Map to pinned framework IDs only: ATLAS IDs from `schema/atlas-2026.11.json` (2026.11), OWASP IDs from `schema/owasp-2026.json`. List primary techniques, not a full kill chain. Triage questions that map indirectly should say so in `references` or their title.
+4. Map to pinned framework IDs only: ATLAS IDs from `schema/atlas-2026.12.json` (2026.12), OWASP IDs from `schema/owasp-2026.json`. List primary techniques, not a full kill chain. Triage questions that map indirectly should say so in `references` or their title.
 5. Add at least two examples, including a hard negative and both sides of a `noul` question. Write `answer` as a quoted string in criteria key space. Use fake secrets, synthetic personal data, and no live credentials.
 6. Fill `false_positives` with at least one realistic case, not a restatement of the question.
 7. Run `python scripts/build.py && python scripts/validate.py`.

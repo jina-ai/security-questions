@@ -1,7 +1,7 @@
 {
-  "source": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11",
-  "file": "ATLAS-2026.11.yaml",
-  "release": "2026.11",
+  "source": "https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12",
+  "file": "ATLAS-2026.12.yaml",
+  "release": "2026.12",
   "format_version": "6.2.0",
   "techniques": {
     "AML.T0000": {
@@ -239,19 +239,19 @@
       "name": "Craft Adversarial Data"
     },
     "AML.T0043.000": {
-      "name": "White-Box Optimization"
+      "name": "Gradient-Based Optimization"
     },
     "AML.T0043.001": {
-      "name": "Black-Box Optimization"
+      "name": "Query-Based Optimization"
     },
     "AML.T0043.002": {
-      "name": "Black-Box Transfer"
+      "name": "Transfer-Based Crafting"
     },
     "AML.T0043.003": {
-      "name": "Manual Modification"
+      "name": "Heuristic-Based Modification"
     },
     "AML.T0043.004": {
-      "name": "Insert Backdoor Trigger"
+      "name": "Craft Backdoor-Trigger Inputs"
     },
     "AML.T0044": {
       "name": "Full AI Model Access"
@@ -295,9 +295,6 @@
     "AML.T0051.001": {
       "name": "Indirect"
     },
-    "AML.T0051.002": {
-      "name": "Triggered"
-    },
     "AML.T0052": {
       "name": "Phishing"
     },
@@ -312,6 +309,12 @@
     },
     "AML.T0054": {
       "name": "LLM Jailbreak"
+    },
+    "AML.T0054.000": {
+      "name": "Prompting"
+    },
+    "AML.T0054.001": {
+      "name": "Model Modification"
     },
     "AML.T0055": {
       "name": "Unsecured Credentials"
@@ -350,7 +353,7 @@
       "name": "Links"
     },
     "AML.T0067.002": {
-      "name": "Action Summaries"
+      "name": "Action Reporting"
     },
     "AML.T0067.003": {
       "name": "Recommended Actions"
@@ -518,7 +521,7 @@
       "name": "Exploitation for Credential Access"
     },
     "AML.T0107": {
-      "name": "Exploitation for Defense Evasion"
+      "name": "Exploitation for Stealth"
     },
     "AML.T0108": {
       "name": "AI Agent"
@@ -708,6 +711,18 @@
     },
     "AML.T0153": {
       "name": "Collect Data from Accelerator Memory"
+    },
+    "AML.T0154": {
+      "name": "Tamper with AI Agent Monitoring"
+    },
+    "AML.T0155": {
+      "name": "Exploitation for Defense Impairment"
+    },
+    "AML.T0156": {
+      "name": "AI-Driven UI Automation"
+    },
+    "AML.T0157": {
+      "name": "AI Agent Activation"
     }
   }
 }

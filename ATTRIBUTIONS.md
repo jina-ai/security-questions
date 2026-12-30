@@ -2,7 +2,7 @@
 
 Question text, schemas, scripts and hand-written examples are licensed under Apache-2.0.
 Answer set rows keep the licence of their source dataset; each JSONL row records its source.
-Framework identifiers come from MITRE ATLAS 2026.11 (Apache-2.0) and OWASP LLM 2026 /
+Framework identifiers come from MITRE ATLAS 2026.12 (Apache-2.0) and OWASP LLM 2026 /
 Agentic Applications 2026 / Agentic Skills Top 10 / Agentic AI Threats and Mitigations
 (CC-BY-SA 4.0 for OWASP pages); only identifiers and names are referenced here.
 
@@ -24,7 +24,7 @@ Agentic Applications 2026 / Agentic Skills Top 10 / Agentic AI Threats and Mitig
 
 ## Framework sources
 
-- MITRE ATLAS 2026.11: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.11 (Apache-2.0)
+- MITRE ATLAS 2026.12: https://github.com/mitre-atlas/atlas-data/releases/tag/v2026.12 (Apache-2.0)
 - OWASP Top 10 for LLM Applications 2026: https://genai.owasp.org/top-10-for-llm-applications-2026/
 - OWASP Top 10 for Agentic Applications 2026: https://genai.owasp.org/top-10-for-agentic-applications-2026/
 - OWASP Agentic Skills Top 10: https://owasp.org/www-project-agentic-skills-top-10/

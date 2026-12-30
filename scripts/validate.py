@@ -48,7 +48,7 @@ def _is_str_list(value: object) -> bool:
 
 def load_frameworks() -> dict[str, object]:
     """Pinned ATLAS and OWASP identifiers the validator accepts."""
-    atlas = json.loads((ROOT / "schema" / "atlas-2026.11.json").read_text())
+    atlas = json.loads((ROOT / "schema" / "atlas-2026.12.json").read_text())
     owasp = json.loads((ROOT / "schema" / "owasp-2026.json").read_text())
     return {
         "atlas": set(atlas["techniques"]),

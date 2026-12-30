@@ -27,7 +27,7 @@
   },
   "atlas": {
     "repo": "mitre-atlas/atlas-data",
-    "schema_path": "schema/atlas-2026.11.json"
+    "schema_path": "schema/atlas-2026.12.json"
   },
   "sources": [
     {

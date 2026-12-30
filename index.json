@@ -5,7 +5,7 @@
   "endpoint": "https://api.jina.ai/v1/decisions",
   "repository": "jina-ai/security-questions",
   "frameworks": {
-    "mitre_atlas": "2026.11",
+    "mitre_atlas": "2026.12",
     "owasp_llm": "2026",
     "owasp_agentic": "2026",
     "owasp_agentic_skills": "1.0-2026",
