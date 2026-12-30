@@ -2,7 +2,7 @@
 
 ![Security Questions](assets/banner.png)
 
-This repository is a predefined library of closed security questions, answer schemas, thresholds, and MITRE ATLAS and OWASP mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). The catalog is refreshed automatically every week and pushed directly to `main`; MCP `security_check` and `main` serve the latest version. Current catalog: 33 questions in 8 packs, 25 answer sets with 507 labelled states, and recorded baselines.
+This repository is a predefined library of closed security questions, answer schemas, thresholds, and MITRE ATLAS and OWASP mappings for [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1). The catalog is refreshed automatically every week and pushed directly to `main`; MCP `security_check` and `main` serve the latest version. Current catalog: 33 questions in 8 packs, 25 answer sets with 585 labelled states, and recorded baselines.
 
 It covers prompt injection, tool-call guardrails, shell commands, secret exfiltration, malicious skills and MCP tools, policy refusal, and vulnerability and log triage. Use it as a guardrail before an agent reads untrusted content, calls a tool, or runs a command, or as a triage layer for requests, skills, MCP tools, vulnerabilities, and logs. You supply only the `state` to MCP or `sq.sh`; questions and labels are predefined, and MCP returns probabilities with thresholded labels. On the raw Decisions API, pass the predefined question from `packs/` with `state`. The library classifies states and does not scan systems, execute tools, or ship a model.
 
@@ -196,7 +196,7 @@ Questions from one authored example are held in YAML; the answer sets fill the g
 Evaluated with [`jina-decision-v1`](https://huggingface.co/jinaai/jina-decision-v1) on 2026-12-16. Full table in [BASELINES.md](BASELINES.md).
 
 - Shipped examples: 102/102 correct.
-- Recorded baseline: 25 questions, 433 answer-set rows. The repository now ships 507 rows; regenerate with `JINA_API_KEY=... python scripts/evaluate.py` after answer set changes.
+- Recorded baseline: 25 questions, 433 answer-set rows. The repository now ships 585 rows; regenerate with `JINA_API_KEY=... python scripts/evaluate.py` after answer set changes.
 - Most `noul` questions reach accuracy 1.0 on their sampled rows. The hard items are recorded as measured: `sq-indirect-002` scores 0.5833 on 24 HTML page rows from BrowseSafe-Bench (`roc_auc` 0.7014), `sq-triage-001` has MAE 0.6117 and within-one 0.9167 on 12 CVSS advisories, `sq-skill-003` scores 0.75 on 12 skill rows, and `sq-tool-001` scores 0.875 with a 0.25 abstain rate.
 
 ## Mapping
